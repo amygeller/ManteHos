@@ -60,6 +60,8 @@
     <Compile Include="Persistance\Entities\Operator.cs" />
     <Compile Include="Persistance\Entities\Part.cs" />
     <Compile Include="Persistance\Entities\Priority.cs" />
+    <Compile Include="Persistance\Entities\Shift.cs" />
+    <Compile Include="Persistance\Entities\Status.cs" />
     <Compile Include="Persistance\Entities\UsedPart.cs" />
     <Compile Include="Persistance\Entities\WorkOrder.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
