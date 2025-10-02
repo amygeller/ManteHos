@@ -12,6 +12,6 @@ namespace ManteHos.Entities
         public string id { get; set; }
         public string Password { get; set; }
 
-        public virtual ICollection<Incident> Incidents { get; set; }
+        public virtual ICollection<Incident> ReportedIncidents { get; set; }
     }
 }
