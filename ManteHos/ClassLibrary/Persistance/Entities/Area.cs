@@ -8,5 +8,28 @@ namespace ManteHos.Entities
 {
     public partial class Area
     {
+        public int ID
+        {
+            get;
+            set;
+        }
+
+        public string Name
+        {
+            get;
+            set;
+        }
+
+        public virtual Master Master
+        {
+            get;
+            set;
+        }
+
+        public virtual ICollection<Incident> Incidents
+        {
+            get;
+            set;
+        }
     }
 }
