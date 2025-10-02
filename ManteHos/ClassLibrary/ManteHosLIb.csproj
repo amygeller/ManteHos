@@ -42,10 +42,27 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BusinessLogic\Class1.cs" />
+    <Compile Include="BusinessLogic\Entities\Area.cs" />
+    <Compile Include="BusinessLogic\Entities\Employee.cs" />
+    <Compile Include="BusinessLogic\Entities\Head.cs" />
+    <Compile Include="BusinessLogic\Entities\Incident.cs" />
+    <Compile Include="BusinessLogic\Entities\Master.cs" />
+    <Compile Include="BusinessLogic\Entities\Operator.cs" />
+    <Compile Include="BusinessLogic\Entities\Part.cs" />
+    <Compile Include="BusinessLogic\Entities\UsedPart.cs" />
+    <Compile Include="BusinessLogic\Entities\WorkOrder.cs" />
     <Compile Include="Persistance\Class1.cs" />
+    <Compile Include="Persistance\Entities\Area.cs" />
+    <Compile Include="Persistance\Entities\Employee.cs" />
+    <Compile Include="Persistance\Entities\Head.cs" />
+    <Compile Include="Persistance\Entities\Incident.cs" />
+    <Compile Include="Persistance\Entities\Master.cs" />
+    <Compile Include="Persistance\Entities\Operator.cs" />
+    <Compile Include="Persistance\Entities\Part.cs" />
+    <Compile Include="Persistance\Entities\Priority.cs" />
+    <Compile Include="Persistance\Entities\UsedPart.cs" />
+    <Compile Include="Persistance\Entities\WorkOrder.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="BusinessLogic\Entities\EmptyClass.cs" />
-    <Compile Include="Persistance\Entities\EmptyClass.cs" />
   </ItemGroup>
   <ItemGroup />
   <ItemGroup />
