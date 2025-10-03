@@ -8,5 +8,15 @@ namespace ManteHos.Entities
 {
     public partial class Part
     {
+        public string Code { get; set; }
+        public string Description { get; set; }
+        public float UnitPrice { get; set; }
+        public int CurrentQuanity { get; set; }
+        public int MinimumQuantity { get; set; }
+        public string UnitOfMeasure { get; set; }
+
+        public virtual ICollection<UsedPart> UsedParts { get; set; }
+
+
     }
 }
