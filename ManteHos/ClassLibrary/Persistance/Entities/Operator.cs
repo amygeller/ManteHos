@@ -6,7 +6,10 @@ using System.Threading.Tasks;
 
 namespace ManteHos.Entities
 {
-    public partial class Operator
+    public partial class Operator : Employee
     {
+        public Shift Shift { get; set; } = Shift.Morning;
+
+        public virtual ICollection<WorkOrder>WorkOrders { get; set; }
     }
 }
