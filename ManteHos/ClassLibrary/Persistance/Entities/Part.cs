@@ -16,7 +16,5 @@ namespace ManteHos.Entities
         public string UnitOfMeasure { get; set; }
 
         public virtual ICollection<UsedPart> UsedParts { get; set; }
-
-
     }
 }
