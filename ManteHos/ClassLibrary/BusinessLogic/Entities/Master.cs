@@ -1,12 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace ManteHos.Entities
+﻿namespace ManteHos.Entities
 {
     public partial class Master
     {
+        public Master():base()
+        {
+        }
+
+        public Master(string FullName,
+                      string Id,
+                      string Password,
+                      Area area)
+            :base(FullName, Id, Password)
+        {
+            Area = area;
+        }
     }
 }

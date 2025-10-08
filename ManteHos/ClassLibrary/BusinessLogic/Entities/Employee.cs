@@ -17,7 +17,6 @@ namespace ManteHos.Entities
             this.FullName = FullName;
             this.Id = Id;
             this.Password = Password;
-            
         }
     }
 }
