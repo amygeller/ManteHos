@@ -10,7 +10,7 @@ namespace ManteHos.Entities
     {
         public Area() { }
 
-        public Area(int id, String name)
+        public Area(int id, string name)
         {
             //this.ID = id; need to let EF assign value
             this.Name = name;
