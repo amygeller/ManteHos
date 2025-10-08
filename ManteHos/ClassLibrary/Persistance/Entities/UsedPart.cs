@@ -12,6 +12,11 @@ namespace ManteHos.Entities
         public int Quantity { get; set; }
         public Boolean Needed { get; set; }
 
+<<<<<<< Updated upstream
         public virtual Part Part { get; set; }
+=======
+        public virtual Part part { get; set; }
+        // do we need reference back to work order? the UML seems to say no?
+>>>>>>> Stashed changes
     }
 }
