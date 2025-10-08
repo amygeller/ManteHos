@@ -14,10 +14,10 @@ namespace ManteHos.Entities
         }
 
         //:this() calls on constructor with no parameters
-        public WorkOrder(DateTime startDate, String repairReport, DateTime? endDate = null):this ()
+        public WorkOrder(String repairReport, DateTime startDate, DateTime? endDate = null):this ()
         {
-            this.StartDate = startDate;
             this.RepairReport = repairReport;
+            this.StartDate = startDate;
             this.EndDate = endDate;
         }
     }
