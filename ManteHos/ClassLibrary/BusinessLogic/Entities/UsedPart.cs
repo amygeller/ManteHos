@@ -1,12 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace ManteHos.Entities
+﻿namespace ManteHos.Entities
 {
     public partial class UsedPart
     {
+        public UsedPart()
+        {
+        }
+
+        public UsedPart(bool needed,
+                        int quantity,
+                        Part part)
+        {
+            this.Needed = needed;
+            this.Quantity = quantity;
+
+            Part = part;
+        }
     }
 }
