@@ -8,7 +8,7 @@ namespace ManteHos.Entities
 {
     public partial class Area
     {
-        public int ID
+        public int Id
         {
             get;
             set;
