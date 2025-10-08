@@ -8,5 +8,10 @@ namespace ManteHos.Entities
 {
     public partial class UsedPart
     {
+        public int id { get; set; }
+        public int Quantity { get; set; }
+        public Boolean Needed { get; set; }
+
+        public virtual Part part { get; set; }
     }
 }
