@@ -65,8 +65,8 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\ManteHosLib\ManteHosLib.csproj">
-      <Project>{cdc4a765-8af6-4ca4-8c66-dc85e8af69ec}</Project>
+    <ProjectReference Include="..\ClassLibrary\ManteHosLib.csproj">
+      <Project>{64fd6209-64bc-4b64-a7fa-23d4162774a9}</Project>
       <Name>ManteHosLib</Name>
     </ProjectReference>
   </ItemGroup>

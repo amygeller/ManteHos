@@ -10,10 +10,14 @@ namespace ManteHos.Entities
     {
         public Area() { }
 
-        public Area(int id, string name)
+
+
+        //public Area(string aName, Master aMaster) 
+        public Area(string Name, Master aMaster)
         {
             //this.ID = id; need to let EF assign value
-            this.Name = name;
+            this.Name = Name;
+            this.Master = aMaster;
         }
     }
 }

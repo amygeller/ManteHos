@@ -8,11 +8,9 @@
 
         public Master(string FullName,
                       string Id,
-                      string Password,
-                      Area area)
+                      string Password)
             :base(FullName, Id, Password)
         {
-            Area = area;
         }
     }
 }
