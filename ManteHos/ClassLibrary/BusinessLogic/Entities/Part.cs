@@ -10,16 +10,16 @@ namespace ManteHos.Entities
         }
 
         public Part(string code,
-                    int currentQuanity,
+                    int currentQuantity,
                     string description,
-                    int minimumQuantity,
+                    int minimunQuantity,
                     string unitOfMeasure,
                     float unitPrice) : this()
         {
             this.Code = code;
-            this.CurrentQuanity = currentQuanity;
+            this.CurrentQuantity = currentQuantity;
             this.Description = description;
-            this.MinimumQuantity = minimumQuantity;
+            this.MinimunQuantity = minimunQuantity;
             this.UnitOfMeasure = unitOfMeasure;
             this.UnitPrice = unitPrice;
         }
