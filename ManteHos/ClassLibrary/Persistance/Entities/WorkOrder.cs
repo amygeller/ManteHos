@@ -16,5 +16,7 @@ namespace ManteHos.Entities
         public Incident Incident { get; set; }
 
         public virtual ICollection<UsedPart> UsedParts { get; set; }
+
+        public virtual ICollection<Operator> Operators { get; set; }
     }
 }
