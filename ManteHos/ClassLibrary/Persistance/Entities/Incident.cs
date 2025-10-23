@@ -20,6 +20,7 @@ namespace ManteHos.Entities
 
         public virtual Area Area { get; set; }
 
+        [Required]
         public virtual Employee Reporter { get; set; }
 
         public virtual WorkOrder WorkOrder { get; set; }

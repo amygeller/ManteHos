@@ -20,6 +20,7 @@ namespace ManteHos.Entities
             set;
         }
 
+        [Required]
         public virtual Master Master
         {
             get;
