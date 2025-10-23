@@ -6,11 +6,21 @@
         {
         }
 
-        public UsedPart(
-                        int quantity,
+        public UsedPart(int quantity,
                         Part part)
         {
-            //this.Needed = needed;
+            if (part.CurrentQuantity - quantity > part.MinimunQuantity)
+            {
+                this.Needed = false;
+                part.CurrentQuantity = part.CurrentQuantity - quantity;
+            }
+            else
+            {
+                this.Needed = true;
+            }
+
+
+
             this.Quantity = quantity;
 
             Part = part;
