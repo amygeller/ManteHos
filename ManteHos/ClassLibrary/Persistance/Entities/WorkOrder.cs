@@ -13,7 +13,7 @@ namespace ManteHos.Entities
         public DateTime? EndDate { get; set; }
         public string RepairReport { get; set; }
 
-        public Incident Incident { get; set; }
+        public virtual Incident Incident { get; set; }
 
         public virtual ICollection<UsedPart> UsedParts { get; set; }
 

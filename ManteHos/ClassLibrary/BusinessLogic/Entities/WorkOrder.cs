@@ -11,6 +11,7 @@ namespace ManteHos.Entities
         public WorkOrder()
         {
             UsedParts = new List<UsedPart>();
+            Operators = new List<Operator>();
         }
 
         //:this() calls on constructor with no parameters
