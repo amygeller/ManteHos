@@ -6,11 +6,11 @@
         {
         }
 
-        public UsedPart(bool needed,
+        public UsedPart(
                         int quantity,
                         Part part)
         {
-            this.Needed = needed;
+            //this.Needed = needed;
             this.Quantity = quantity;
 
             Part = part;
