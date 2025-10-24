@@ -64,7 +64,6 @@
     <Compile Include="BusinessLogic\Entities\Part.cs" />
     <Compile Include="BusinessLogic\Entities\UsedPart.cs" />
     <Compile Include="BusinessLogic\Entities\WorkOrder.cs" />
-    <Compile Include="Persistance\Class1.cs" />
     <Compile Include="Persistance\Entities\Area.cs" />
     <Compile Include="Persistance\Entities\Employee.cs" />
     <Compile Include="Persistance\Entities\Head.cs" />
@@ -77,10 +76,10 @@
     <Compile Include="Persistance\Entities\Status.cs" />
     <Compile Include="Persistance\Entities\UsedPart.cs" />
     <Compile Include="Persistance\Entities\WorkOrder.cs" />
-    <Compile Include="Persistance\EntityFrameworkImp\DBContextISW.cs" />
-    <Compile Include="Persistance\EntityFrameworkImp\EntityFrameWorkDAL.cs" />
-    <Compile Include="Persistance\EntityFrameworkImp\IDAL.cs" />
-    <Compile Include="Persistance\EntityFrameworkImp\ManteHosDbContext.cs" />
+    <Compile Include="Persistance\EntityFrameWorkImp\DBContextISW.cs" />
+    <Compile Include="Persistance\EntityFrameWorkImp\EntityFrameWorkDAL.cs" />
+    <Compile Include="Persistance\EntityFrameWorkImp\IDAL.cs" />
+    <Compile Include="Persistance\EntityFrameWorkImp\ManteHosDbContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
