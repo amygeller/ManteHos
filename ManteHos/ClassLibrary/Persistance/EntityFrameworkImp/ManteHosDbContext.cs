@@ -29,8 +29,11 @@ namespace ManteHos.Persistence
         public DbSet<Employee> Employees { get; set; }
         public DbSet<Head> Heads { get; set; }
         public DbSet<Incident> Incidents { get; set; }
-
-
+        public DbSet<Master> Masters { get; set; }
+        public DbSet<Operator> Operators { get; set; }
+        public DbSet<Part> Parts { get; set; }
+        public DbSet<UsedPart> UsedParts { get; set; }
+        public DbSet<WorkOrder> WorkOrders { get; set; }
 
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
