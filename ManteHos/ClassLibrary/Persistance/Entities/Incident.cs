@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Net.NetworkInformation;
 using System.Text;
@@ -20,8 +21,7 @@ namespace ManteHos.Entities
 
         public virtual Area Area { get; set; }
 
-        [Required]
-        public virtual Employee Reporter { get; set; }
+        [Required] public virtual Employee Reporter { get; set; }
 
         public virtual WorkOrder WorkOrder { get; set; }
     }

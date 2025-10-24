@@ -20,5 +20,18 @@ namespace ManteHos.Entities
             this.StartDate = startDate;
             this.Incident = incidence; 
         }
+
+        public UsedPart AddUsedPart(int aQuantity, Part aPart)
+        {
+            UsedPart uP = new UsedPart(aQuantity, aPart);
+            UsedParts.Add(uP);
+            return uP;
+        }
+
+        public void AddOperator(Operator op1)
+        {
+            if (!Operators.Contains(op1))
+                Operators.Add(op1);
+        }
     }
 }
