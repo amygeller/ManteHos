@@ -25,6 +25,8 @@ namespace ManteHos.Persistence
 
         // DbSets for persistent classes in your case study
         // TO BE DONE by STUDENTS...
+        public DbSet<Area> Areas { get; set; }
+
 
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
