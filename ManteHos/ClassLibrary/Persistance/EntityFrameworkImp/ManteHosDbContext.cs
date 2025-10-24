@@ -27,6 +27,9 @@ namespace ManteHos.Persistence
         // TO BE DONE by STUDENTS...
         public DbSet<Area> Areas { get; set; }
         public DbSet<Employee> Employees { get; set; }
+        public DbSet<Head> Heads { get; set; }
+        public DbSet<Incident> Incidents { get; set; }
+
 
 
 
