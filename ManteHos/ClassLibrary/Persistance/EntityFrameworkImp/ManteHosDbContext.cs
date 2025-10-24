@@ -26,6 +26,7 @@ namespace ManteHos.Persistence
         // DbSets for persistent classes in your case study
         // TO BE DONE by STUDENTS...
         public DbSet<Area> Areas { get; set; }
+        public DbSet<Employee> Employees { get; set; }
 
 
 
