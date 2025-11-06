@@ -64,6 +64,9 @@
     <Compile Include="BusinessLogic\Entities\Part.cs" />
     <Compile Include="BusinessLogic\Entities\UsedPart.cs" />
     <Compile Include="BusinessLogic\Entities\WorkOrder.cs" />
+    <Compile Include="BusinessLogic\Services\IManteHosService.cs" />
+    <Compile Include="BusinessLogic\Services\ManteHosService.cs" />
+    <Compile Include="BusinessLogic\Services\ServiceException.cs" />
     <Compile Include="Persistance\Entities\Area.cs" />
     <Compile Include="Persistance\Entities\Employee.cs" />
     <Compile Include="Persistance\Entities\Head.cs" />
