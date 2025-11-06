@@ -116,6 +116,9 @@ namespace ManteHos.Services
         //
         // Resto de metodos necesarios para el servicio
         //
+        public void Login(string userName, string password)
+        {
 
+        }
     }
 }

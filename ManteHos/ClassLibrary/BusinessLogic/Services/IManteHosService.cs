@@ -19,6 +19,7 @@ namespace ManteHos.Services
         //
         // A partir de aquí los necesarios para los CU solicitados
         //
-
+        void Login(string userName, string password);//implemented in mantehosservice.cs
+        void Logout();
     }
 }
