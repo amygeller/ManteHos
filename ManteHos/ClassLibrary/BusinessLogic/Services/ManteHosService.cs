@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
+using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -116,9 +117,39 @@ namespace ManteHos.Services
         //
         // Resto de metodos necesarios para el servicio
         //
+
+        private Employee currentEmployee;
         public void Login(string userName, string password)
         {
+            if (string.IsNullOrWhiteSpace(userName)) throw new ServiceException("Username cannot be empty.");
+            if (string.IsNullOrWhiteSpace(password)) throw new ServiceException("Password cannot be empty.");
 
+            var employee = dal.GetById<Employee>(userName); 
+            //Get Employee with the entered userName (ID) from DB. If userName does not exist, GetById will return null
+
+            if (employee == null) throw new ServiceException("User name does not exist!"); 
+            //Check if the userName exists
+
+            if(!VerifyPassword(password, employee.Password)) throw new ServiceException("Password invalid");
+            //Compares the entered password with employee.Password from DB (hashed)
+
+            //If all of this ^^ succeed/ is not true:
+            currentEmployee = employee;
+            //Session for this Employee is created. Saved in the memory who is currently logged in.
+
+        }
+
+        private bool VerifyPassword (string enteredPassword, string storedHash_password)
+        {
+            //First hash the entered password:
+            var bytes = Encoding.UTF8.GetBytes(enteredPassword);
+            var enteredHash = Convert.ToBase64String(SHA256.Create().ComputeHash(bytes));
+
+            //Compare the hash values and return a boolean
+            return CryptographicOperations.FixedTimeEquals(
+                Encoding.UTF8.GetBytes(enteredHash),
+                Encoding.UTF8.GetBytes(storedHash_password)); //This here is from ChatGPT. There must be another
+                                                              //Funcion in C# to compare this two hashes
         }
     }
 }
