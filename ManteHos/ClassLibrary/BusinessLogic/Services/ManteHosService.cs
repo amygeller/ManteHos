@@ -136,7 +136,8 @@ namespace ManteHos.Services
             //If all of this ^^ succeed/ is not true:
             currentEmployee = employee;
             //Session for this Employee is created. Saved in the memory who is currently logged in.
-            Console.WriteLine($"Login successful! Welcome {employee.FullName}");
+
+            Console.WriteLine($"Login successful! Welcome {employee.FullName}"); //only for testing
 
         }
 
@@ -155,5 +156,10 @@ namespace ManteHos.Services
             return enteredHash;
         }
 
+        public void Logout()
+        {
+            currentEmployee = null;
+            Console.WriteLine("Session closed successfully.");
+        }
     }
 }
