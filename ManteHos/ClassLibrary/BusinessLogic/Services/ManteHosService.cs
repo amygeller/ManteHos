@@ -161,5 +161,21 @@ namespace ManteHos.Services
             currentEmployee = null;
             Console.WriteLine("Session closed successfully.");
         }
+
+        public void ReportIncident(string department, string description, Employee reporter)
+        {
+            //Checking if the required information is provided
+            if (reporter == null) throw new ServiceException("Reporter cannot be null");
+            if (currentEmployee == null) throw new ServiceException("No employee is currently logged in");
+            if (string.IsNullOrWhiteSpace(description)) throw new ServiceException("Description must be provided");
+            if (string.IsNullOrWhiteSpace(department)) throw new ServiceException("Department must be provided");
+
+            //Creates a new incident
+            Incident incident = new Incident(department, description, DateTime.Now, reporter);
+
+            //Stores incident in DB
+            dal.Insert(incident);
+            dal.Commit();
+        }
     }
 }

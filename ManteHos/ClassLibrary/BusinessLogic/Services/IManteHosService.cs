@@ -21,5 +21,7 @@ namespace ManteHos.Services
         //
         void Login(string userName, string password);//implemented in mantehosservice.cs
         void Logout();
+
+        void ReportIncident(string department, string description, Employee reporter);
     }
 }
