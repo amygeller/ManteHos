@@ -136,20 +136,24 @@ namespace ManteHos.Services
             //If all of this ^^ succeed/ is not true:
             currentEmployee = employee;
             //Session for this Employee is created. Saved in the memory who is currently logged in.
+            Console.WriteLine($"Login successful! Welcome {employee.FullName}");
 
         }
 
         private bool VerifyPassword (string enteredPassword, string storedHash_password)
         {
-            //First hash the entered password:
-            var bytes = Encoding.UTF8.GetBytes(enteredPassword);
-            var enteredHash = Convert.ToBase64String(SHA256.Create().ComputeHash(bytes));
-
+            var enteredHash = Hash(enteredPassword);
             //Compare the hash values and return a boolean
-            return CryptographicOperations.FixedTimeEquals(
-                Encoding.UTF8.GetBytes(enteredHash),
-                Encoding.UTF8.GetBytes(storedHash_password)); //This here is from ChatGPT. There must be another
-                                                              //Funcion in C# to compare this two hashes
+            return enteredHash == storedHash_password;
         }
+
+        private string Hash(string password)
+        {
+                //First hash the entered password:
+            var bytes = Encoding.UTF8.GetBytes(password);
+            var enteredHash = Convert.ToBase64String(SHA256.Create().ComputeHash(bytes));
+            return enteredHash;
+        }
+
     }
 }

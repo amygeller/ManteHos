@@ -1,15 +1,15 @@
-﻿using System;
-using System.Data.Entity.Validation;
-using System.Collections.Generic;
-
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-using ManteHos.Entities;
+﻿using ManteHos.Entities;
 using ManteHos.Persistence;
+using ManteHos.Services;
+using System;
+using System.Collections.Generic;
+using System.Data.Entity.Validation;
+using System.Linq;
 using System.Net;
 using System.Reflection.Emit;
+using System.Security.Cryptography;
+using System.Text;
+using System.Threading.Tasks;
 using System.Xml.Linq;
 
 namespace DBTest
@@ -28,7 +28,16 @@ namespace DBTest
                 printError(e);
             }
             Console.WriteLine("\nPulse una tecla para salir");
-            Console.ReadLine();
+
+            //testing Login Funktion
+            ManteHosService s1 = new ManteHosService(new EntityFrameworkDAL(new ManteHosDbContext()));
+
+            Console.WriteLine("Enter Username: ...");
+            string userName =Console.ReadLine();
+            Console.WriteLine("Enter Password: ...");
+            string passwd = Console.ReadLine();
+
+            s1.Login(userName, passwd);
         }
 
         static void printError(Exception e)
@@ -69,6 +78,14 @@ namespace DBTest
             PrintSampleDB(dal);
         }
 
+        private string Hash(string password)
+        {
+            //First hash the entered password:
+            var bytes = Encoding.UTF8.GetBytes(password);
+            var enteredHash = Convert.ToBase64String(SHA256.Create().ComputeHash(bytes));
+            return enteredHash;
+        }
+
 
         private void CreateSampleDB(IDAL dal)
         {
@@ -96,7 +113,7 @@ namespace DBTest
             dal.Insert<Operator>(op1);
             dal.Commit();
 
-            Employee empleado1 = new Employee("Sacarino", "e2", "e2");
+            Employee empleado1 = new Employee("Sacarino", "e2", Hash("e2")); //hash password to test Login()
             dal.Insert<Employee>(empleado1);
             dal.Commit();
 
