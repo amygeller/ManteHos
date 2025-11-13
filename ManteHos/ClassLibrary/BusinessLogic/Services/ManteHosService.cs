@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 
 using ManteHos.Entities;
 using ManteHos.Persistence;
+using ManteHos.Security;
 
 
 namespace ManteHos.Services
@@ -143,17 +144,9 @@ namespace ManteHos.Services
 
         private bool VerifyPassword (string enteredPassword, string storedHash_password)
         {
-            var enteredHash = Hash(enteredPassword);
+            var enteredHash = PasswordHelper.Hash(enteredPassword);
             //Compare the hash values and return a boolean
             return enteredHash == storedHash_password;
-        }
-
-        private string Hash(string password)
-        {
-                //First hash the entered password:
-            var bytes = Encoding.UTF8.GetBytes(password);
-            var enteredHash = Convert.ToBase64String(SHA256.Create().ComputeHash(bytes));
-            return enteredHash;
         }
 
         public void Logout()

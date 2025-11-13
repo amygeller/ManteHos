@@ -84,6 +84,7 @@
     <Compile Include="Persistance\EntityFrameWorkImp\IDAL.cs" />
     <Compile Include="Persistance\EntityFrameWorkImp\ManteHosDbContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Security\PasswordHelper.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

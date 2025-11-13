@@ -25,11 +25,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DBTest", "DBTest", "{D575E0
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DBTest", "DBTest\DBTest.csproj", "{B0CC500A-5FB0-4C3C-824B-83399319DAB8}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Security", "Security", "{DB0C687F-6F7B-4991-832F-1A68DC9EBC24}"
-	ProjectSection(SolutionItems) = preProject
-		PasswordHelper.cs = PasswordHelper.cs
-	EndProjectSection
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -62,7 +57,6 @@ Global
 		{2F43F354-5D3C-48BA-A632-00D79D6607EE} = {DE84B58D-2614-40A8-A4B2-E7265C4EAFCF}
 		{D575E0C8-33F5-46F9-9CE8-3D26B1E85C21} = {DE84B58D-2614-40A8-A4B2-E7265C4EAFCF}
 		{B0CC500A-5FB0-4C3C-824B-83399319DAB8} = {D575E0C8-33F5-46F9-9CE8-3D26B1E85C21}
-		{DB0C687F-6F7B-4991-832F-1A68DC9EBC24} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {495DF1C0-5575-4ACC-8791-E2FE6DF171D7}

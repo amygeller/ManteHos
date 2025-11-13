@@ -11,6 +11,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using ManteHos.Security;
 
 namespace DBTest
 {
@@ -78,14 +79,6 @@ namespace DBTest
             PrintSampleDB(dal);
         }
 
-        private string Hash(string password)
-        {
-            //First hash the entered password:
-            var bytes = Encoding.UTF8.GetBytes(password);
-            var enteredHash = Convert.ToBase64String(SHA256.Create().ComputeHash(bytes));
-            return enteredHash;
-        }
-
 
         private void CreateSampleDB(IDAL dal)
         {
@@ -113,7 +106,7 @@ namespace DBTest
             dal.Insert<Operator>(op1);
             dal.Commit();
 
-            Employee empleado1 = new Employee("Sacarino", "e2", Hash("e2")); //hash password to test Login()
+            Employee empleado1 = new Employee("Sacarino", "e2", PasswordHelper.Hash("e2")); //hash password to test Login()
             dal.Insert<Employee>(empleado1);
             dal.Commit();
 
