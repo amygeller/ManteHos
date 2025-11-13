@@ -118,13 +118,13 @@ namespace ManteHos.Services
         // Resto de metodos necesarios para el servicio
         //
 
-        private Employee currentEmployee;
-        public void Login(string userName, string password)
+        private Employee Logged { get; set; } //in class this is also supposed to be virtual, but an error says private can not be virtual
+        public void Login(string userID, string password)
         {
-            if (string.IsNullOrWhiteSpace(userName)) throw new ServiceException("Username cannot be empty.");
+            if (string.IsNullOrWhiteSpace(userID)) throw new ServiceException("Username cannot be empty.");
             if (string.IsNullOrWhiteSpace(password)) throw new ServiceException("Password cannot be empty.");
 
-            var employee = dal.GetById<Employee>(userName); 
+            Employee employee = dal.GetById<Employee>(userID); 
             //Get Employee with the entered userName (ID) from DB. If userName does not exist, GetById will return null
 
             if (employee == null) throw new ServiceException("User name does not exist!"); 
@@ -134,7 +134,7 @@ namespace ManteHos.Services
             //Compares the entered password with employee.Password from DB (hashed)
 
             //If all of this ^^ succeed/ is not true:
-            currentEmployee = employee;
+            Logged = employee;
             //Session for this Employee is created. Saved in the memory who is currently logged in.
 
             Console.WriteLine($"Login successful! Welcome {employee.FullName}"); //only for testing
@@ -158,7 +158,7 @@ namespace ManteHos.Services
 
         public void Logout()
         {
-            currentEmployee = null;
+            Logged = null;
             Console.WriteLine("Session closed successfully.");
         }
 
@@ -166,7 +166,7 @@ namespace ManteHos.Services
         {
             //Checking if the required information is provided
             if (reporter == null) throw new ServiceException("Reporter cannot be null");
-            if (currentEmployee == null) throw new ServiceException("No employee is currently logged in");
+            if (Logged == null) throw new ServiceException("No employee is currently logged in");
             if (string.IsNullOrWhiteSpace(description)) throw new ServiceException("Description must be provided");
             if (string.IsNullOrWhiteSpace(department)) throw new ServiceException("Department must be provided");
 
