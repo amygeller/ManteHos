@@ -173,9 +173,10 @@ namespace ManteHos.Services
 
         public ICollection<WorkOrder> GetOperatorOpenWorkOrder()
         {
-            if(Logged is Operator)
+            if (Logged is Operator)
             {
-                return ((Operator)Logged).WorkOrders; //now need to check if they are open
+                //return ((Operator)Logged).WorkOrders; //now need to check if they are open
+                //return dal.GetWhere<WorkOrder>(w => w.EndDate == null && w.Operators.Any(operator => operator.ge == Logged.Id)).ToList();
             }
             throw new ServiceException("Only Operators can open work orders");
         }
