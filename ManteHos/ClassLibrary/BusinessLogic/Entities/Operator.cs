@@ -20,3 +20,5 @@ namespace ManteHos.Entities
         }
     }
 }
+//do we need to define enum Shift here? or in its own file?
+//cant find it anywhere using cmd+f+"enum shift"

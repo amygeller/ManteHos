@@ -55,7 +55,7 @@ namespace ManteHos.Services
             AddPerson(master2);
             Master master3 = new Master("Picasso", "m3", "m3");
             AddPerson(master3);
-            Operator op1 = new Operator("Pepe Gotera", "o1", "o1", Shift.Morning);
+            Operator op1 = new Operator("Pepe Gotera", "o1", "o1", Shift.Morning); //enum shift not defined
             AddPerson(op1);
             Operator op2 = new Operator("Otilio", "o2", "o2", Shift.Morning);
             AddPerson(op2);
@@ -122,13 +122,13 @@ namespace ManteHos.Services
         // Resto de metodos necesarios para el servicio
         //
 
-<<<<<<< Updated upstream
+
         private Employee Logged { get; set; } //in class this is also supposed to be virtual, but an error says private can not be virtual
-        public void Login(string userID, string password)
-=======
+        //public void Login(string userID, string password)
+
         //private Employee currentEmployee;
-        public void Login(string userName, string password)
->>>>>>> Stashed changes
+        public void Login(string userID, string password)
+
         {
             if (string.IsNullOrWhiteSpace(userID)) throw new ServiceException("Username cannot be empty.");
             if (string.IsNullOrWhiteSpace(password)) throw new ServiceException("Password cannot be empty.");
@@ -196,7 +196,7 @@ namespace ManteHos.Services
             dal.Commit();
         }
 
-<<<<<<< Updated upstream
+
         public ICollection<WorkOrder> GetOperatorOpenWorkOrder()
         {
             if (Logged is Operator)
@@ -205,7 +205,7 @@ namespace ManteHos.Services
                 //return dal.GetWhere<WorkOrder>(w => w.EndDate == null && w.Operators.Any(operator => operator.ge == Logged.Id)).ToList();
             }
             throw new ServiceException("Only Operators can open work orders");
-=======
+        }
 
         public IEnumerable<Incident> GetIncidentsPendingReview()
         {
@@ -269,7 +269,6 @@ namespace ManteHos.Services
             incident.Area = null;
 
             dal.Commit();
->>>>>>> Stashed changes
         }
     }
 }
