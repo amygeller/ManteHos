@@ -114,7 +114,49 @@ namespace DBTest
             // Populate here the rest of the database
             //
 
+            Master master1 = new Master("Fermin Lopez", "F.Lopez", PasswordHelper.Hash("barca123"));
+            dal.Insert<Master>(master1);
+            dal.Commit();
 
+            Area a1 = new Area("Room1", master1);
+            dal.Insert<Area>(a1);
+            dal.Commit();
+
+            Area a2 = new Area("Room2", master2);
+            dal.Insert<Area>(a2);
+            dal.Commit();
+
+            Head h1 = new Head("Leon Goretzka", "leon", PasswordHelper.Hash("bayern123");
+            dal.Insert<Head>(h1);
+            dal.Commit();
+
+            Employee e1 = new Employee("Lionel Messi", "messi", PasswordHelper.Hash("miami123"));
+            dal.Insert<Employee>(e1);
+            dal.Commit();
+
+            Incident i1 = new Incident("Cardiology", "broken table", DateTime.Now, e1);
+            dal.Insert<Incident>(i1);
+            dal.Commit();
+
+            Incident i2 = new Incident("Neurology", "issues with MRI", DateTime.Now, e1);
+            dal.Insert<Incident>(i2);
+            dal.Commit();
+
+            WorkOrder o1 = new WorkOrder(DateTime.Now, i1);
+            dal.Insert<WorkOrder>(o1);
+            dal.Commit();
+
+            Part p1 = new Part("1234abcd", 1, "Light bulb", 1, "pieces", 8);
+            dal.Insert<Part>(p1);
+            dal.Commit();
+
+            Part p2 = new Part("345", 5, "Ceiling tiles", 4, "pieces", 20);
+            dal.Insert<Part>(p2);
+            dal.Commit();
+
+            UsedPart up1 = new UsedPart(2, p2);
+            dal.Insert<UsedPart>(up1);
+            dal.Commit();   
 
         }
 
