@@ -16,6 +16,7 @@ namespace ManteHos.Services
     public class ManteHosService : IManteHosService
     {
         private readonly IDAL dal;
+        private Employee currentEmployee;
 
         public ManteHosService(IDAL dal)
         {
@@ -54,7 +55,7 @@ namespace ManteHos.Services
             AddPerson(master2);
             Master master3 = new Master("Picasso", "m3", "m3");
             AddPerson(master3);
-            Operator op1 = new Operator("Pepe Gotera", "o1", "o1", Shift.Morning);
+            Operator op1 = new Operator("Pepe Gotera", "o1", "o1", Shift.Morning); //enum shift not defined
             AddPerson(op1);
             Operator op2 = new Operator("Otilio", "o2", "o2", Shift.Morning);
             AddPerson(op2);
@@ -79,6 +80,8 @@ namespace ManteHos.Services
             AddPart(p2);
             Part p3 = new Part("ClimaEst", 4, "Cristal Climalit de ventana estándar", 0, "Cristal 75x100cms", 200);
             AddPart(p3);
+
+            Commit();
 
         }
 
@@ -119,8 +122,13 @@ namespace ManteHos.Services
         // Resto de metodos necesarios para el servicio
         //
 
+
         private Employee Logged { get; set; } //in class this is also supposed to be virtual, but an error says private can not be virtual
+        //public void Login(string userID, string password)
+
+        //private Employee currentEmployee;
         public void Login(string userID, string password)
+
         {
             if (string.IsNullOrWhiteSpace(userID)) throw new ServiceException("Username cannot be empty.");
             if (string.IsNullOrWhiteSpace(password)) throw new ServiceException("Password cannot be empty.");
@@ -155,6 +163,23 @@ namespace ManteHos.Services
             Console.WriteLine("Session closed successfully.");
         }
 
+        private void EnsureLoggedIn()
+        {
+            if (currentEmployee == null)
+                throw new ServiceException("No employee is currently logged in");
+        }
+
+        private Head EnsureHeadLoggedIn()
+        {
+            EnsureLoggedIn();
+
+            var head = currentEmployee as Head;
+            if (head == null)
+                throw new ServiceException("Only a Head can perform this operation");
+
+            return head;
+        }
+
         public void ReportIncident(string department, string description, Employee reporter)
         {
             //Checking if the required information is provided
@@ -171,6 +196,7 @@ namespace ManteHos.Services
             dal.Commit();
         }
 
+<<<<<<< HEAD
         /*
         public IEnumerable<WorkOrder> GetWorkOrderForCurrentOperator()
         {
@@ -207,6 +233,8 @@ namespace ManteHos.Services
         }
         */
 
+=======
+>>>>>>> 80af27f6c44aa58ee1aca0aa045c5d021c3c7a99
 
         public ICollection<WorkOrder> GetOperatorOpenWorkOrder()
         {
@@ -216,6 +244,70 @@ namespace ManteHos.Services
                 //return dal.GetWhere<WorkOrder>(w => w.EndDate == null && w.Operators.Any(operator => operator.ge == Logged.Id)).ToList();
             }
             throw new ServiceException("Only Operators can open work orders");
+        }
+
+        public IEnumerable<Incident> GetIncidentsPendingReview()
+        {
+            //only head can review incidents
+            EnsureHeadLoggedIn();
+
+            //incidents waiting for review are in created status 
+            return dal.GetWhere<Incident>(i => i.Status == Status.Created);
+        }
+
+        public void AcceptIncident(int incidentId, string areaName, Priority priority)
+        {
+            EnsureHeadLoggedIn();
+
+            if (string.IsNullOrWhiteSpace(areaName))
+                throw new ServiceException("Area must be provided.");
+
+            //find the incident
+            var incident = dal.GetById<Incident>(incidentId);
+            if (incident == null)
+                throw new ServiceException("Incident does not exist");
+
+            //only incidents in 'created' status can be reviewed
+            if (incident.Status != Status.Created)
+                throw new ServiceException("Only incidents with status 'Created' can be reviewed.");
+
+            //find area by name
+            var area = dal.GetWhere<Area>(a => a.Name == areaName).FirstOrDefault();
+
+            //if area doesnt exist throw error
+            if (area == null)
+                throw new ServiceException("Area with Name " + areaName + " does not exist.");
+
+            //record area, priority and acceptance
+            incident.Area = area;
+            incident.Priority = priority;
+            incident.Status = Status.Accepted;
+            incident.RejectionReason = null; //clear any previous reason
+
+            dal.Commit();
+        }
+
+        public void RejectIncident(int incidentId, string rejectionReason)
+        {
+            EnsureHeadLoggedIn();
+
+            if (string.IsNullOrWhiteSpace(rejectionReason))
+                throw new ServiceException("Rejection reason must be provided.");
+
+            //find incident
+            var incident = dal.GetById<Incident>(incidentId);
+            if (incident == null)
+                throw new ServiceException("Incident does not exist.");
+
+            if (incident.Status != Status.Created)
+                throw new ServiceException("Only incidents with status 'Created' can be reviewed.");
+
+            //set rejection data
+            incident.Status = Status.Rejected;
+            incident.RejectionReason = rejectionReason;
+            incident.Area = null;
+
+            dal.Commit();
         }
     }
 }

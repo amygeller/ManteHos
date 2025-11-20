@@ -23,5 +23,17 @@ namespace ManteHos.Services
         void Logout();
 
         void ReportIncident(string department, string description, Employee reporter);
+
+        //returns incidents that are created and waiting for a Head to review them, current user must be a Head
+        IEnumerable<Incident> GetIncidentsPendingReview();
+
+        //accepts incident by assigning area and priority and then marks it as accepted
+        //id of incident to accept, name of area to assign, priority to assign
+        void AcceptIncident(int incidentId, string areaName, Priority priority);
+
+        //rejects an incident with reason
+        //id of incident to reject, reason for rejection
+        void RejectIncident(int incidentId, string rejectionReason);
+
     }
 }
