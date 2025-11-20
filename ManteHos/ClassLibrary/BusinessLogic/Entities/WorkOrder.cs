@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using ManteHos.Services;
 
 namespace ManteHos.Entities
 {
@@ -32,6 +33,23 @@ namespace ManteHos.Entities
         {
             if (!Operators.Contains(op1))
                 Operators.Add(op1);
+        }
+        
+        public void Close(DateTime endDate, string RepairReport)
+        {
+            this.EndDate = endDate;
+            this.RepairReport = RepairReport;
+            //loop through used parts to see if any needed = false
+            if (UsedParts.Any(upart => upart.Needed)) //Any returns true if NOT empty
+            {
+                throw new ServiceException("Used Parts still needed");
+            }
+            else
+            {
+                //Update incident
+                Incident.Status = Status.Completed;
+            }
+
         }
     }
 }

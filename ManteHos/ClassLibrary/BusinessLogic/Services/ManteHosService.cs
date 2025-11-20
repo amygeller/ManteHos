@@ -237,9 +237,23 @@ namespace ManteHos.Services
             if (Logged is Operator)
             {
                 //return ((Operator)Logged).WorkOrders; //now need to check if they are open
-                //return dal.GetWhere<WorkOrder>(w => w.EndDate == null && w.Operators.Any(operator => operator.ge == Logged.Id)).ToList();
+                return dal.GetWhere<WorkOrder>(w => w.EndDate == null && w.Operators.Any(operato => operato.Id == Logged.Id)).ToList();
             }
             throw new ServiceException("Only Operators can open work orders");
+        }
+
+        public WorkOrder GetWorkOrder(int woID)
+        {
+            WorkOrder wo = dal.GetById<WorkOrder>(woID);
+            if(wo == null)
+            {
+                throw new ServiceException("Work order not found");
+            }
+            else
+            {
+                return wo;
+            }
+             
         }
 
         public IEnumerable<Incident> GetIncidentsPendingReview()
