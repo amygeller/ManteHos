@@ -173,7 +173,7 @@ namespace ManteHos.Services
         {
             EnsureLoggedIn();
 
-            var head = currentEmployee as Head;
+            Head head = currentEmployee as Head;
             if (head == null)
                 throw new ServiceException("Only a Head can perform this operation");
 
@@ -273,7 +273,7 @@ namespace ManteHos.Services
                 throw new ServiceException("Area must be provided.");
 
             //find the incident
-            var incident = dal.GetById<Incident>(incidentId);
+            Incident incident = dal.GetById<Incident>(incidentId);
             if (incident == null)
                 throw new ServiceException("Incident does not exist");
 
@@ -282,7 +282,7 @@ namespace ManteHos.Services
                 throw new ServiceException("Only incidents with status 'Created' can be reviewed.");
 
             //find area by name
-            var area = dal.GetWhere<Area>(a => a.Name == areaName).FirstOrDefault();
+            Area area = dal.GetWhere<Area>(a => a.Name == areaName).FirstOrDefault();
 
             //if area doesnt exist throw error
             if (area == null)
@@ -305,7 +305,7 @@ namespace ManteHos.Services
                 throw new ServiceException("Rejection reason must be provided.");
 
             //find incident
-            var incident = dal.GetById<Incident>(incidentId);
+            Incident incident = dal.GetById<Incident>(incidentId);
             if (incident == null)
                 throw new ServiceException("Incident does not exist.");
 
