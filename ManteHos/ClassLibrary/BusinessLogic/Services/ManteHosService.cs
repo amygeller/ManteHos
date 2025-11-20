@@ -196,7 +196,6 @@ namespace ManteHos.Services
             dal.Commit();
         }
 
-<<<<<<< HEAD
         /*
         public IEnumerable<WorkOrder> GetWorkOrderForCurrentOperator()
         {
@@ -232,10 +231,6 @@ namespace ManteHos.Services
             dal.Commit();
         }
         */
-
-
-=======
->>>>>>> 80af27f6c44aa58ee1aca0aa045c5d021c3c7a99
 
         public ICollection<WorkOrder> GetOperatorOpenWorkOrder()
         {
