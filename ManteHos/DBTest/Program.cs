@@ -102,7 +102,7 @@ namespace DBTest
             dal.Insert<Master>(master2);
             dal.Commit();
 
-            Operator op1 = new Operator("Pepe Gotera", "o1", "o1", Shift.Morning);
+            Operator op1 = new Operator("Pepe Gotera", "o1", PasswordHelper.Hash("o1"), Shift.Morning);
             dal.Insert<Operator>(op1);
             dal.Commit();
 
@@ -126,7 +126,7 @@ namespace DBTest
             dal.Insert<Area>(a2);
             dal.Commit();
 
-            Head h1 = new Head("Leon Goretzka", "leon", PasswordHelper.Hash("bayern123");
+            Head h1 = new Head("Leon Goretzka", "leon", PasswordHelper.Hash("bayern123"));
             dal.Insert<Head>(h1);
             dal.Commit();
 

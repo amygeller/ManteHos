@@ -171,6 +171,43 @@ namespace ManteHos.Services
             dal.Commit();
         }
 
+        /*
+        public IEnumerable<WorkOrder> GetWorkOrderForCurrentOperator()
+        {
+            if (Logged == null) throw new ServiceException("No Operator is currently logged in.");
+            if (!(Logged is Operator currentOperator)) throw new ServiceException("Only Operators can view work orders.");
+            return dal.GetWhere<WorkOrder>(currentWO => currentWO.EndDate == null && currentWO.Operators.Any(o => o.Id == currentOperator.Id));
+        }
+        
+        public WorkOrder GetWorkOrderDetails(int id)
+        {
+            WorkOrder workOrder = dal.GetById<WorkOrder>(id);
+            if (workOrder == null) throw new ServiceException("Work order not found");
+            return workOrder;
+        }
+        public void CloseWorkOrder(int workOrderId, string report, DateTime? date = null)
+        {
+            if (!(Logged is Operator currentOperator))
+                throw new ServiceException("Only operators can close work orders.");
+
+            WorkOrder workOrder = dal.GetById<WorkOrder>(workOrderId);
+
+            if (workOrder == null)
+                throw new ServiceException("Work order not found.");
+
+            //"This work order is not assigned to the logged operator."
+
+            //"Cannot close work order because pending parts remain."
+
+            //Close it
+            workOrder.EndDate = date ?? DateTime.Now;
+            workOrder.RepairReport = report;
+
+            dal.Commit();
+        }
+        */
+
+
         public ICollection<WorkOrder> GetOperatorOpenWorkOrder()
         {
             if (Logged is Operator)
