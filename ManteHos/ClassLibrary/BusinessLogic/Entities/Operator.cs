@@ -1,4 +1,6 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
+using ManteHos.Persistence;
 
 namespace ManteHos.Entities
 {
@@ -17,6 +19,11 @@ namespace ManteHos.Entities
         {
             Shift = shift;
             WorkOrders = new List<WorkOrder>();
+        }
+
+        public ICollection<WorkOrder> GetOpenWorkOrders()
+        {
+            return WorkOrders.Where(wo => wo.EndDate == null).ToList();
         }
     }
 }

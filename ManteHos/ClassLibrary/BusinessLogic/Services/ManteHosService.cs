@@ -232,12 +232,13 @@ namespace ManteHos.Services
         }
         */
 
-        public ICollection<WorkOrder> GetOperatorOpenWorkOrder()
+        public ICollection<WorkOrder> GetOperatorOpenWorkOrders()
         {
             if (Logged is Operator)
             {
-                //return ((Operator)Logged).WorkOrders; //now need to check if they are open
-                return dal.GetWhere<WorkOrder>(w => w.EndDate == null && w.Operators.Any(operato => operato.Id == Logged.Id)).ToList();
+                return ((Operator)Logged).GetOpenWorkOrders();
+                //Can't use return below because does not delegate
+                //return dal.GetWhere<WorkOrder>(w => w.EndDate == null && w.Operators.Any(operato => operato.Id == Logged.Id)).ToList();
             }
             throw new ServiceException("Only Operators can open work orders");
         }
@@ -249,10 +250,15 @@ namespace ManteHos.Services
             {
                 throw new ServiceException("Work order not found");
             }
-            else
+            if(wo.EndDate != null)
             {
-                return wo;
+                throw new ServiceException("Work order is already closed");
             }
+            if(!wo.Operators.Any<Operator>(operato => operato.Id == Logged.Id))
+            {
+                throw new ServiceException("You are not an operator on this work oder");
+            }
+            return wo;
              
         }
 
