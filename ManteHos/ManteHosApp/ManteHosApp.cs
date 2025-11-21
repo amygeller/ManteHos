@@ -19,5 +19,20 @@ namespace ManteHosApp
             InitializeComponent();
             this.service = service;
         }
+
+        private void ManteHosApp_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void ManteHosApp_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void loginButton_Click(object sender, EventArgs e)
+        {
+            Application.DoEvents();
+        }
     }
 }
