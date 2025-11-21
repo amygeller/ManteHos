@@ -325,5 +325,187 @@ namespace ManteHos.Services
 
             dal.Commit();
         }
+
+        /// <summary>
+        /// Use Case: Assign Work Order
+        /// Step 2: Gets incidents associated to the Master's area that are not closed (not Completed and not Rejected)
+        /// </summary>
+        public IEnumerable<Incident> AssignWorkOrder_Step2_GetIncidents()
+        {
+            if (Logged == null) throw new ServiceException("No employee is currently logged in");
+            if (!(Logged is Master)) throw new ServiceException("Only masters can assign work orders");
+
+            Master master = (Master)Logged;
+            if (master.Area == null) throw new ServiceException("Master must be assigned to an area");
+
+            // Get incidents for the master's area that are not closed (not Completed and not Rejected)
+            // This includes Created, Accepted, InProgress, and Pending statuses
+            var incidents = dal.GetWhere<Incident>(inc =>
+                inc.Area != null &&
+                inc.Area.Id == master.Area.Id &&
+                inc.Status != Status.Completed &&
+                inc.Status != Status.Rejected);
+
+            return incidents;
+        }
+
+        /// <summary>
+        /// Use Case: Assign Work Order
+        /// Step 4: Gets information about an incident, including work order, assigned operators and available operators
+        /// </summary>
+        /// <param name="incidentId">The incident ID</param>
+        public AssignWorkOrder_Info AssignWorkOrder_Step4_GetInfo(int incidentId)
+        {
+            if (Logged == null) throw new ServiceException("No employee is currently logged in");
+            if (!(Logged is Master)) throw new ServiceException("Only masters can view work order information");
+
+            Master master = (Master)Logged;
+            Incident incident = dal.GetById<Incident>(incidentId);
+
+            if (incident == null) throw new ServiceException("Incident not found");
+            if (incident.Area == null || incident.Area.Id != master.Area.Id)
+                throw new ServiceException("Incident does not belong to master's area");
+
+            WorkOrder workOrder = incident.WorkOrder;
+
+            // Get all operators that can be assigned (all operators except those already assigned to the work order)
+            var allOperators = dal.GetAll<Operator>().ToList();
+            var assignedOperators = workOrder?.Operators?.ToList() ?? new List<Operator>();
+            var availableOperators = allOperators.Where(op => !assignedOperators.Contains(op)).ToList();
+
+            return new AssignWorkOrder_Info
+            {
+                Incident = incident,
+                WorkOrder = workOrder,
+                AssignedOperators = assignedOperators,
+                AvailableOperators = availableOperators
+            };
+        }
+
+        /// <summary>
+        /// Use Case: Assign Work Order
+        /// Step 4: Creates a new work order for an incident if it doesn't exist
+        /// </summary>
+        /// <param name="incidentId">The incident ID</param>
+        public void AssignWorkOrder_Step4_CreateWorkOrder(int incidentId)
+        {
+            if (Logged == null) throw new ServiceException("No employee is currently logged in");
+            if (!(Logged is Master)) throw new ServiceException("Only masters can create work orders");
+
+            Master master = (Master)Logged;
+            Incident incident = dal.GetById<Incident>(incidentId);
+
+            if (incident == null) throw new ServiceException("Incident not found");
+            if (incident.Area == null || incident.Area.Id != master.Area.Id)
+                throw new ServiceException("Incident does not belong to master's area");
+            if (incident.WorkOrder != null)
+                throw new ServiceException("Work order already exists for this incident");
+
+            WorkOrder workOrder = new WorkOrder(DateTime.Now, incident);
+            dal.Insert(workOrder);
+            dal.Commit();
+        }
+
+        /// <summary>
+        /// Use Case: Assign Work Order
+        /// Step 5: Removes an operator from a work order
+        /// </summary>
+        /// <param name="incidentId">The incident ID</param>
+        /// <param name="operatorId">The operator ID to remove</param>
+        public void AssignWorkOrder_Step5_RemoveOperator(int incidentId, string operatorId)
+        {
+            if (Logged == null) throw new ServiceException("No employee is currently logged in");
+            if (!(Logged is Master)) throw new ServiceException("Only masters can remove operators");
+
+            Master master = (Master)Logged;
+            Incident incident = dal.GetById<Incident>(incidentId);
+
+            if (incident == null) throw new ServiceException("Incident not found");
+            if (incident.Area == null || incident.Area.Id != master.Area.Id)
+                throw new ServiceException("Incident does not belong to master's area");
+
+            WorkOrder workOrder = incident.WorkOrder;
+            if (workOrder == null) throw new ServiceException("No work order found for this incident");
+
+            Operator operatorToRemove = dal.GetById<Operator>(operatorId);
+            if (operatorToRemove == null) throw new ServiceException("Operator not found");
+
+            // Check if operator is assigned to the work order
+            if (!workOrder.Operators.Contains(operatorToRemove)) throw new ServiceException("Operator is not assigned to this work order");
+
+            workOrder.RemoveOperator(operatorToRemove);
+            dal.Commit();
+        }
+
+        /// <summary>
+        /// Use Case: Assign Work Order
+        /// Step 6: Assigns an operator to a work order
+        /// </summary>
+        /// <param name="incidentId">The incident ID</param>
+        /// <param name="operatorId">The operator ID to add</param>
+        public void AssignWorkOrder_Step6_AssignOperator(int incidentId, string operatorId)
+        {
+            if (Logged == null) throw new ServiceException("No employee is currently logged in");
+            if (!(Logged is Master)) throw new ServiceException("Only masters can assign work orders");
+
+            Master master = (Master)Logged;
+            Incident incident = dal.GetById<Incident>(incidentId);
+
+            if (incident == null) throw new ServiceException("Incident not found");
+            if (incident.Area == null || incident.Area.Id != master.Area.Id)
+                throw new ServiceException("Incident does not belong to master's area");
+
+            WorkOrder workOrder = incident.WorkOrder;
+            if (workOrder == null) throw new ServiceException("No work order found for this incident");
+
+            Operator operatorToAssign = dal.GetById<Operator>(operatorId);
+            if (operatorToAssign == null) throw new ServiceException("Operator not found");
+
+            // Check if operator is already assigned, if so: "Step 6: system displays an error message"
+            if (workOrder.Operators.Contains(operatorToAssign)) throw new ServiceException("Operator is already assigned to this work order");
+
+            // Add operator to work order
+            workOrder.AddOperator(operatorToAssign);
+
+            dal.Commit();
+        }
+
+        /// <summary>
+        /// Use Case: Assign Work Order
+        /// Step 7: Completes a work order for an incident
+        /// </summary>
+        public void AssignWorkOrder_Step7_CompleteWorkOrder(int incidentId)
+        {
+            if (Logged == null) throw new ServiceException("No employee is currently logged in");
+            if (!(Logged is Master)) throw new ServiceException("Only masters can complete work orders");
+
+            Master master = (Master)Logged;
+            Incident incident = dal.GetById<Incident>(incidentId);
+
+            if (incident == null) throw new ServiceException("Incident not found");
+            if (incident.Area == null || incident.Area.Id != master.Area.Id)
+                throw new ServiceException("Incident does not belong to master's area");
+
+            WorkOrder workOrder = incident.WorkOrder;
+            if (workOrder == null) throw new ServiceException("Work order does not exist for this incident");
+
+            // Mark work order as completed
+            workOrder.EndDate = DateTime.Now;
+            incident.Status = Status.Completed;
+
+            dal.Commit();
+        }
+    }
+
+    /// <summary>
+    /// Use Case: Assign Work Order
+    /// Helper class to return work order information
+    /// </summary>
+    public class AssignWorkOrder_Info
+    {
+        public Incident Incident { get; set; }
+        public WorkOrder WorkOrder { get; set; }
+        public List<Operator> AssignedOperators { get; set; }
+        public List<Operator> AvailableOperators { get; set; }
     }
 }
