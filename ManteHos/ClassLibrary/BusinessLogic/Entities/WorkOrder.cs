@@ -34,7 +34,13 @@ namespace ManteHos.Entities
             if (!Operators.Contains(op1))
                 Operators.Add(op1);
         }
-        
+
+        public void RemoveOperator(Operator op1)
+        {
+            if (Operators.Contains(op1))
+                Operators.Remove(op1);
+        }
+
         public void Close(DateTime endDate, string RepairReport)
         {
             this.EndDate = endDate;
