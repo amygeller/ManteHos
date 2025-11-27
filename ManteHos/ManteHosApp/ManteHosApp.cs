@@ -11,13 +11,18 @@ using System.Windows.Forms;
 
 namespace ManteHosApp
 {
-    public partial class ManteHosApp : Form
+    public partial class ManteHosApp : ManteHosFormBase
     {
-        private IManteHosService service;
-        public ManteHosApp(IManteHosService service)
+        
+        public ManteHosApp(IManteHosService service):base(service)
         {
             InitializeComponent();
             this.service = service;
+        }
+        public ManteHosApp() : base()
+        {
+            InitializeComponent();
+           
         }
 
         private void ManteHosApp_Load(object sender, EventArgs e)

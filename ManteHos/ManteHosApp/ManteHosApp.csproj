@@ -64,6 +64,12 @@
     <Compile Include="ManteHosApp.Designer.cs">
       <DependentUpon>ManteHosApp.cs</DependentUpon>
     </Compile>
+    <Compile Include="ManteHosFormBase.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ManteHosFormBase.Designer.cs">
+      <DependentUpon>ManteHosFormBase.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="ManteHosApp.resx">
