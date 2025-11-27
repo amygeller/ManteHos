@@ -14,7 +14,7 @@ namespace ManteHosApp
     public partial class ManteHosApp : Form
     {
         private IManteHosService service;
-        public ManteHosApp(IManteHosService servíce)
+        public ManteHosApp(IManteHosService service)
         {
             InitializeComponent();
             this.service = service;
