@@ -13,11 +13,13 @@ namespace ManteHosApp
 {
     public partial class ManteHosApp : ManteHosFormBase
     {
+        private LoginForm loginForm;
         
         public ManteHosApp(IManteHosService service):base(service)
         {
             InitializeComponent();
             this.service = service;
+            loginForm = new LoginForm(service);
         }
         public ManteHosApp() : base()
         {
@@ -37,7 +39,8 @@ namespace ManteHosApp
 
         private void loginButton_Click(object sender, EventArgs e)
         {
-            Application.DoEvents();
+            loginForm.ShowDialog();
+          //  Application.DoEvents();
         }
     }
 }
