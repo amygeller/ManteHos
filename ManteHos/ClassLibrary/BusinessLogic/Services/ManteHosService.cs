@@ -47,24 +47,24 @@ namespace ManteHos.Services
             RemoveAllData();
 
             // Dar de alta ciertos datos relevantes para el sistema
-            Head head = new Head("Ibañez", "h1", "h1");
+            Head head = new Head("Ibañez", "h1", PasswordHelper.Hash("h1"));
             AddPerson(head);
-            Master tfmotu = new Master("Bárcenas", "m1", "m1");
+            Master tfmotu = new Master("Bárcenas", "m1", PasswordHelper.Hash("m1"));
             AddPerson(tfmotu);
-            Master master2 = new Master("He-Man", "m2", "m2");
+            Master master2 = new Master("He-Man", "m2", PasswordHelper.Hash("m2"));
             AddPerson(master2);
-            Master master3 = new Master("Picasso", "m3", "m3");
+            Master master3 = new Master("Picasso", "m3", PasswordHelper.Hash("m3"));
             AddPerson(master3);
-            Operator op1 = new Operator("Pepe Gotera", "o1", "o1", Shift.Morning); //enum shift not defined
+            Operator op1 = new Operator("Pepe Gotera", "o1", PasswordHelper.Hash("o1"), Shift.Morning); //enum shift not defined
             AddPerson(op1);
-            Operator op2 = new Operator("Otilio", "o2", "o2", Shift.Morning);
+            Operator op2 = new Operator("Otilio", "o2", PasswordHelper.Hash("o2"), Shift.Morning);
             AddPerson(op2);
-            Operator op3 = new Operator("Rompetechos", "o3", "o3", Shift.Night);
+            Operator op3 = new Operator("Rompetechos", "o3", PasswordHelper.Hash("o3"), Shift.Night);
             AddPerson(op3);
 
-            Employee empleado1 = new Employee("Sacarino", "e1", "e1");
+            Employee empleado1 = new Employee("Sacarino", "e1", PasswordHelper.Hash("e1"));
             AddPerson(empleado1);
-            Employee empleado2 = new Employee("Pepe García", "e2", "e2");
+            Employee empleado2 = new Employee("Pepe García", "e2", PasswordHelper.Hash("e2"));
             AddPerson(empleado2);
 
             Area a1 = new Area("Mecánica", tfmotu);

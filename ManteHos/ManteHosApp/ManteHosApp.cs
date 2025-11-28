@@ -19,7 +19,7 @@ namespace ManteHosApp
         {
             InitializeComponent();
             this.service = service;
-            //service.InitDB();
+            service.DBInitialization();
             loginForm = new LoginForm(service);
             loginForm.ShowDialog();
         }
