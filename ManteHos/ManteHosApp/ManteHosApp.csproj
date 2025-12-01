@@ -90,6 +90,9 @@
     <Compile Include="ReportIncidentForm.Designer.cs">
       <DependentUpon>ReportIncidentForm.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="CloseWorkOrderForm.resx">
+      <DependentUpon>CloseWorkOrderForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
     </EmbeddedResource>
