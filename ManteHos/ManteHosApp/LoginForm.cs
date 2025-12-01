@@ -29,5 +29,10 @@ namespace ManteHosApp
             string password = password_input.Text;
             service.Login(loginName, password);
         }
+
+        private void LoginForm_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

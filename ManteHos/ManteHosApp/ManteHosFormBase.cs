@@ -23,5 +23,10 @@ namespace ManteHosApp
             InitializeComponent();
             this.service = service;
         }
+
+        private void ManteHosFormBase_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
