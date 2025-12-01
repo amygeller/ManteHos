@@ -31,9 +31,9 @@
             this.button1 = new System.Windows.Forms.Button();
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.textBox2 = new System.Windows.Forms.TextBox();
+            this.DepartmentBox = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
-            this.textBox3 = new System.Windows.Forms.TextBox();
+            this.DescriptionBox = new System.Windows.Forms.TextBox();
             this.button2 = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
@@ -66,12 +66,13 @@
             this.label1.TabIndex = 2;
             this.label1.Text = "Department Name :";
             // 
-            // textBox2
+            // DepartmentBox
             // 
-            this.textBox2.Location = new System.Drawing.Point(325, 107);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(100, 20);
-            this.textBox2.TabIndex = 3;
+            this.DepartmentBox.Location = new System.Drawing.Point(325, 107);
+            this.DepartmentBox.Name = "DepartmentBox";
+            this.DepartmentBox.Size = new System.Drawing.Size(100, 20);
+            this.DepartmentBox.TabIndex = 3;
+            this.DepartmentBox.TextChanged += new System.EventHandler(this.DepartmentBox_TextChanged);
             // 
             // label2
             // 
@@ -82,12 +83,12 @@
             this.label2.TabIndex = 4;
             this.label2.Text = "Incident Description :";
             // 
-            // textBox3
+            // DescriptionBox
             // 
-            this.textBox3.Location = new System.Drawing.Point(325, 144);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(100, 20);
-            this.textBox3.TabIndex = 5;
+            this.DescriptionBox.Location = new System.Drawing.Point(325, 144);
+            this.DescriptionBox.Name = "DescriptionBox";
+            this.DescriptionBox.Size = new System.Drawing.Size(100, 20);
+            this.DescriptionBox.TabIndex = 5;
             // 
             // button2
             // 
@@ -105,9 +106,9 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.button2);
-            this.Controls.Add(this.textBox3);
+            this.Controls.Add(this.DescriptionBox);
             this.Controls.Add(this.label2);
-            this.Controls.Add(this.textBox2);
+            this.Controls.Add(this.DepartmentBox);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.textBox1);
             this.Controls.Add(this.button1);
@@ -124,9 +125,9 @@
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.TextBox textBox1;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox textBox2;
+        private System.Windows.Forms.TextBox DepartmentBox;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.TextBox textBox3;
+        private System.Windows.Forms.TextBox DescriptionBox;
         private System.Windows.Forms.Button button2;
     }
 }

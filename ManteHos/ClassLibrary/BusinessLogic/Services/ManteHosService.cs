@@ -180,6 +180,15 @@ namespace ManteHos.Services
             return head;
         }
 
+        public Employee GetLoggedEmployee()
+        {
+            if (Logged == null)
+                throw new ServiceException("No employee is currently logged in");
+
+            return Logged;
+            
+        }
+
         public void ReportIncident(string department, string description, Employee reporter)
         {
             //Checking if the required information is provided

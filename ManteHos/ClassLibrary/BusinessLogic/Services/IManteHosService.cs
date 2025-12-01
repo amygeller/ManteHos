@@ -34,6 +34,7 @@ namespace ManteHos.Services
         //rejects an incident with reason
         //id of incident to reject, reason for rejection
         void RejectIncident(int incidentId, string rejectionReason);
+        Employee GetLoggedEmployee();
 
     }
 }
