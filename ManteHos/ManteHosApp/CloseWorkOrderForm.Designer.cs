@@ -31,9 +31,11 @@
             this.components = new System.ComponentModel.Container();
             this.CloseWOBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.label1 = new System.Windows.Forms.Label();
             this.Id = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.StartDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Incident = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.CloseButton = new System.Windows.Forms.DataGridViewButtonColumn();
             ((System.ComponentModel.ISupportInitialize)(this.CloseWOBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
@@ -47,7 +49,8 @@
             this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.Id,
             this.StartDate,
-            this.Incident});
+            this.Incident,
+            this.CloseButton});
             this.dataGridView1.DataSource = this.CloseWOBindingSource;
             this.dataGridView1.Location = new System.Drawing.Point(2, 80);
             this.dataGridView1.Name = "dataGridView1";
@@ -55,6 +58,17 @@
             this.dataGridView1.Size = new System.Drawing.Size(795, 349);
             this.dataGridView1.TabIndex = 0;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.35F);
+            this.label1.Location = new System.Drawing.Point(40, 27);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(171, 15);
+            this.label1.TabIndex = 1;
+            this.label1.Text = "Select a worker order to close:";
+            this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // Id
             // 
@@ -67,7 +81,7 @@
             // StartDate
             // 
             this.StartDate.DataPropertyName = "ds_StartDate";
-            this.StartDate.HeaderText = "StartDate";
+            this.StartDate.HeaderText = "Start Date";
             this.StartDate.Name = "StartDate";
             this.StartDate.ReadOnly = true;
             this.StartDate.Width = 150;
@@ -80,11 +94,20 @@
             this.Incident.ReadOnly = true;
             this.Incident.Width = 150;
             // 
+            // CloseButton
+            // 
+            this.CloseButton.HeaderText = "Close";
+            this.CloseButton.Name = "CloseButton";
+            this.CloseButton.ReadOnly = true;
+            this.CloseButton.Text = "Close";
+            this.CloseButton.Width = 150;
+            // 
             // CloseWorkOrderForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.label1);
             this.Controls.Add(this.dataGridView1);
             this.Name = "CloseWorkOrderForm";
             this.Text = "Form1";
@@ -92,6 +115,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.CloseWOBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -99,8 +123,10 @@
 
         private System.Windows.Forms.BindingSource CloseWOBindingSource;
         private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.Label label1;
         private System.Windows.Forms.DataGridViewTextBoxColumn Id;
         private System.Windows.Forms.DataGridViewTextBoxColumn StartDate;
         private System.Windows.Forms.DataGridViewTextBoxColumn Incident;
+        private System.Windows.Forms.DataGridViewButtonColumn CloseButton;
     }
 }

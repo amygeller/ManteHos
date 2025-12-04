@@ -23,29 +23,54 @@ namespace ManteHosApp
         {
             InitializeComponent();
             //this.service = service;
-            LoadData();
+           // LoadData();
         }
 
-        public void LoadData()
+        //public void LoadData()
+        //{
+            //ICollection<WorkOrder> workO = service.GetOperatorOpenWorkOrders();
+            //BindingList<Object> bindingList = new BindingList<Object>();
+            //foreach (WorkOrder w in workO)
+               // bindingList.Add(new
+                //{  
+                   // ds_Id = w.Id,
+                   // ds_StartDate = w.StartDate,
+                    //ds_Incident = w.Incident
+                //});
+           // CloseWOBindingSource.DataSource = bindingList;
+       // }
+
+        private void CloseWorkOrderForm_Load(object sender, EventArgs e)
         {
             ICollection<WorkOrder> workO = service.GetOperatorOpenWorkOrders();
             BindingList<Object> bindingList = new BindingList<Object>();
             foreach (WorkOrder w in workO)
                 bindingList.Add(new
-                {  
+                {
                     ds_Id = w.Id,
                     ds_StartDate = w.StartDate,
                     ds_Incident = w.Incident
                 });
             CloseWOBindingSource.DataSource = bindingList;
-        }
-
-        private void CloseWorkOrderForm_Load(object sender, EventArgs e)
-        {
+            CloseButton.UseColumnTextForButtonValue = true; //not sure if i need this?
 
         }
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if(e.RowIndex < 0){ return;} //prevents clicking on header
+
+            if (dataGridView1.Columns[e.ColumnIndex].Name == "CloseButton")
+            {
+                var wo = dataGridView1.Rows[e.RowIndex].DataBoundItem as WorkOrder;
+                if(wo == null) { return; }
+
+                WorkOrder fullWO = service.GetWorkOrder(wo.Id);
+            }
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
         {
 
         }
