@@ -36,5 +36,8 @@ namespace ManteHos.Services
         void RejectIncident(int incidentId, string rejectionReason);
         Employee GetLoggedEmployee();
 
+        ICollection<WorkOrder> GetOperatorOpenWorkOrders();
+        WorkOrder GetWorkOrder(int woID);
+
     }
 }

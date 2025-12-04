@@ -23,7 +23,7 @@ namespace ManteHos.Entities
 
         public ICollection<WorkOrder> GetOpenWorkOrders()
         {
-            return WorkOrders.Where(wo => wo.EndDate == null).ToList();
+            return this.WorkOrders.Where(wo => wo.EndDate == null).ToList();
         }
     }
 }
