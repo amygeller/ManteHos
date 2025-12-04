@@ -23,7 +23,7 @@ namespace ManteHosApp
             service.DBInitialization();
             loginForm = new LoginForm(service);
             reportIncidentForm = new ReportIncidentForm(service);
-            loginForm.ShowDialog();
+            //loginForm.ShowDialog();
         }
         public ManteHosApp() : base()
         {
@@ -50,6 +50,12 @@ namespace ManteHosApp
         private void reportIncidentButton_Click(object sender, EventArgs e)
         {
             reportIncidentForm.ShowDialog();
+        }
+
+        private void LoginHomeButton_Click(object sender, EventArgs e)
+        {
+            loginForm.ShowDialog();
+            service.GetLoggedRole();
         }
     }
 }

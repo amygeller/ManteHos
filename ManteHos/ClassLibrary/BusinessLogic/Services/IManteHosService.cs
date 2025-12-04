@@ -22,6 +22,8 @@ namespace ManteHos.Services
         void Login(string userName, string password);//implemented in mantehosservice.cs
         void Logout();
 
+        string GetLoggedRole();
+
         void ReportIncident(string department, string description, Employee reporter);
 
         //returns incidents that are created and waiting for a Head to review them, current user must be a Head

@@ -163,6 +163,12 @@ namespace ManteHos.Services
             Console.WriteLine("Session closed successfully.");
         }
 
+        public string GetLoggedRole()
+        {
+            if (Logged == null) return null;
+            return Logged.GetType().Name;
+        }
+
         private void EnsureLoggedIn()
         {
             if (currentEmployee == null)
