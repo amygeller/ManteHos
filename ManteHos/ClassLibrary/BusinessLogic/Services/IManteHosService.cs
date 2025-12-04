@@ -41,5 +41,49 @@ namespace ManteHos.Services
         ICollection<WorkOrder> GetOperatorOpenWorkOrders();
         WorkOrder GetWorkOrder(int woID);
 
+
+        /// <summary>
+        /// Use Case: Assign Work Order
+        /// Step 2: Gets incidents associated to the Master's area that are not closed (not Completed and not Rejected)
+        /// </summary>
+        IEnumerable<Incident> AssignWorkOrder_Step2_GetIncidents();
+
+        /// <summary>
+        /// Use Case: Assign Work Order
+        /// Step 4: Gets information about an incident, including work order, assigned operators and available operators
+        /// </summary>
+        /// <param name="incidentId">The incident ID</param>
+        AssignWorkOrder_Info AssignWorkOrder_Step4_GetInfo(int incidentId);
+
+        /// <summary>
+        /// Use Case: Assign Work Order
+        /// Step 4: Creates a new work order for an incident if it doesn't exist
+        /// </summary>
+        /// <param name="incidentId">The incident ID</param>
+        void AssignWorkOrder_Step4_CreateWorkOrder(int incidentId);
+
+        /// <summary>
+        /// Use Case: Assign Work Order
+        /// Step 5: Removes an operator from a work order
+        /// </summary>
+        /// <param name="incidentId">The incident ID</param>
+        /// <param name="operatorId">The operator ID to remove</param>
+        void AssignWorkOrder_Step5_RemoveOperator(int incidentId, string operatorId);
+
+        /// <summary>
+        /// Use Case: Assign Work Order
+        /// Step 6: Assigns an operator to a work order
+        /// </summary>
+        /// <param name="incidentId">The incident ID</param>
+        /// <param name="operatorId">The operator ID to add</param>
+        void AssignWorkOrder_Step6_AssignOperator(int incidentId, string operatorId);
+
+        /// <summary>
+        /// Use Case: Assign Work Order
+        /// Step 7: Completes a work order for an incident
+        /// </summary>
+        /// <param name="incidentId">The incident ID</param>
+        void AssignWorkOrder_Step7_CompleteWorkOrder(int incidentId);
+
     }
 }

@@ -73,10 +73,16 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AssignWorkOrderForm.cs">
+    <Compile Include="AssignWorkOrder\AssignWorkOrderDetailForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="AssignWorkOrderForm.Designer.cs">
+    <Compile Include="AssignWorkOrder\AssignWorkOrderDetailForm.Designer.cs">
+      <DependentUpon>AssignWorkOrderDetailForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AssignWorkOrder\AssignWorkOrderForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AssignWorkOrder\AssignWorkOrderForm.Designer.cs">
       <DependentUpon>AssignWorkOrderForm.cs</DependentUpon>
     </Compile>
     <Compile Include="CloseWorkOrderForm.cs">
@@ -111,7 +117,10 @@
     <Compile Include="ReportIncidentForm.Designer.cs">
       <DependentUpon>ReportIncidentForm.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="AssignWorkOrderForm.resx">
+    <EmbeddedResource Include="AssignWorkOrder\AssignWorkOrderDetailForm.resx">
+      <DependentUpon>AssignWorkOrderDetailForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AssignWorkOrder\AssignWorkOrderForm.resx">
       <DependentUpon>AssignWorkOrderForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="CloseWorkOrderForm.resx">
