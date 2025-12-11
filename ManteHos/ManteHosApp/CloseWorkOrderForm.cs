@@ -66,6 +66,9 @@ namespace ManteHosApp
                 if(wo == null) { return; }
 
                 WorkOrder fullWO = service.GetWorkOrder(wo.Id);
+                //then open CloseWorkOrderInfoForm
+                var detailsForm = new CloseWorkOrderInfoForm(service, fullWO);
+                detailsForm.ShowDialog();
             }
 
         }

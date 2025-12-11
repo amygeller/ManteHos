@@ -27,7 +27,20 @@ namespace ManteHosApp
         {
             string loginName = username_input.Text;
             string password = password_input.Text;
-            service.Login(loginName, password);
+
+            try
+            {
+                service.Login(loginName, password);
+
+                // Login erfolgreich → HomeForm öffnen
+                HomeForm home = new HomeForm(service);
+                home.Show();
+                this.Hide();
+            }
+            catch (ServiceException ex)
+            {
+                MessageBox.Show(ex.Message, "Login error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void LoginForm_Load(object sender, EventArgs e)

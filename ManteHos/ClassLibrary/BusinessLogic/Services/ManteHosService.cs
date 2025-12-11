@@ -169,6 +169,12 @@ namespace ManteHos.Services
             return Logged.GetType().Name;
         }
 
+        public string GetLoggedName()
+        {
+            return Logged.FullName;
+        }
+
+
         private void EnsureLoggedIn()
         {
             if (currentEmployee == null)
