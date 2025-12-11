@@ -24,6 +24,8 @@ namespace ManteHos.Services
 
         string GetLoggedRole();
 
+        string GetLoggedName();
+
         void ReportIncident(string department, string description, Employee reporter);
 
         //returns incidents that are created and waiting for a Head to review them, current user must be a Head

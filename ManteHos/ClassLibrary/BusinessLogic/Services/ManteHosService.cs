@@ -169,6 +169,12 @@ namespace ManteHos.Services
             return Logged.GetType().Name;
         }
 
+        public string GetLoggedName()
+        {
+            return Logged.FullName;
+        }
+
+
         private void EnsureLoggedIn()
         {
             if (currentEmployee == null)
@@ -185,7 +191,8 @@ namespace ManteHos.Services
 
             return head;
         }
-
+        
+        //method to access logged employee because logged is private in service
         public Employee GetLoggedEmployee()
         {
             if (Logged == null)
