@@ -14,6 +14,9 @@ namespace ManteHosApp
 {
     public partial class HomeForm : ManteHosFormBase
     {
+        CloseWorkOrderForm closeWOForm;
+        AssignWorkOrderForm assignWOForm;
+        ManteHosApp manteHosApp;
         public HomeForm(IManteHosService service) : base(service)
         {
             InitializeComponent();
@@ -40,20 +43,43 @@ namespace ManteHosApp
             switch (role)
             {
                 case "Master":
+                    btnCloseWorkOrder.Enabled = false;
                     break;
 
                 case "Employee":
-                    btnCreateWorkOrder.Visible = false;
                     btnCreateWorkOrder.Enabled = false;
-                    btnReviewIncident.Visible = false;
                     btnReviewIncident.Enabled = false;
+                    btnCloseWorkOrder.Enabled = false;
+                    btnAssignWorkOrder.Enabled = false;
                     break;
 
                 case "Operator":
                     btnCreateWorkOrder.Enabled = false;
-                    btnCreateWorkOrder.Visible = false;
+                    btnAssignWorkOrder.Enabled=false;
                     break;
             }
+        }
+
+        private void btnCloseWorkOrder_Click(object sender, EventArgs e)
+        {
+            closeWOForm = new CloseWorkOrderForm(service);
+            closeWOForm.Show();
+            this.Hide();
+        }
+
+        private void btnAssignWorkOrder_Click(object sender, EventArgs e)
+        {
+            assignWOForm = new AssignWorkOrderForm(service);
+            assignWOForm.Show();
+            this.Hide();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            service.Logout();
+            manteHosApp = new ManteHosApp(service);
+            manteHosApp.Show();
+            this.Hide();
         }
     }
 }

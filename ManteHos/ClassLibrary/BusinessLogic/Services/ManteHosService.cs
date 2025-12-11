@@ -16,7 +16,7 @@ namespace ManteHos.Services
     public class ManteHosService : IManteHosService
     {
         private readonly IDAL dal;
-        private Employee currentEmployee;
+        //private Employee currentEmployee;
 
         public ManteHosService(IDAL dal)
         {
@@ -177,7 +177,7 @@ namespace ManteHos.Services
 
         private void EnsureLoggedIn()
         {
-            if (currentEmployee == null)
+            if (Logged == null)
                 throw new ServiceException("No employee is currently logged in");
         }
 
@@ -185,7 +185,7 @@ namespace ManteHos.Services
         {
             EnsureLoggedIn();
 
-            Head head = currentEmployee as Head;
+            Head head = Logged as Head;
             if (head == null)
                 throw new ServiceException("Only a Head can perform this operation");
 
