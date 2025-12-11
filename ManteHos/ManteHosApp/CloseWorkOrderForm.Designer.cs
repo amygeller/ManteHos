@@ -31,11 +31,11 @@
             this.components = new System.ComponentModel.Container();
             this.CloseWOBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.label1 = new System.Windows.Forms.Label();
             this.Id = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.StartDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Incident = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.CloseButton = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.label1 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.CloseWOBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
@@ -58,17 +58,6 @@
             this.dataGridView1.Size = new System.Drawing.Size(795, 349);
             this.dataGridView1.TabIndex = 0;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.35F);
-            this.label1.Location = new System.Drawing.Point(40, 27);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(171, 15);
-            this.label1.TabIndex = 1;
-            this.label1.Text = "Select a worker order to close:";
-            this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // Id
             // 
@@ -101,6 +90,17 @@
             this.CloseButton.ReadOnly = true;
             this.CloseButton.Text = "Close";
             this.CloseButton.Width = 150;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.35F);
+            this.label1.Location = new System.Drawing.Point(40, 27);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(160, 15);
+            this.label1.TabIndex = 1;
+            this.label1.Text = "Select a work order to close:";
+            this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // CloseWorkOrderForm
             // 
