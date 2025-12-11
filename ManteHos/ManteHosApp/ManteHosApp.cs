@@ -48,6 +48,7 @@ namespace ManteHosApp
 
             LoginForm loginForm = new LoginForm(service);
             loginForm.ShowDialog();
+            this.Hide();
         }
     }
 }
