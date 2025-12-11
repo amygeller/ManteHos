@@ -132,6 +132,9 @@
     <EmbeddedResource Include="CloseWorkOrderForm.resx">
       <DependentUpon>CloseWorkOrderForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="CloseWorkOrderInfoForm.resx">
+      <DependentUpon>CloseWorkOrderInfoForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
     </EmbeddedResource>

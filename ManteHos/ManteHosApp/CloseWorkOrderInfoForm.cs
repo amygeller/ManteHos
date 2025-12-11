@@ -1,4 +1,6 @@
-﻿using System;
+﻿using ManteHos.Entities;
+using ManteHos.Services;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,8 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using ManteHos.Services;
-using ManteHos.Entities;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 
 namespace ManteHosApp
 {
@@ -30,5 +31,29 @@ namespace ManteHosApp
             
 
         }
+
+        private void CloseWorkOrderInfoForm_Load(object sender, EventArgs e)
+        {
+            ICollection<UsedPart> part = workOrder.UsedParts;
+            if (part != null)
+            {
+                BindingList<Object> bindingList = new BindingList<Object>();
+                foreach (UsedPart p in part)
+                    bindingList.Add(new
+                    {
+                        ds_Id = p.Id,
+                        ds_Quantity = p.Quantity,
+                        ds_Needed = p.Needed
+                    });
+                UsedPartsBindingSource.DataSource = bindingList;
+            }
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+       
     }
 }
