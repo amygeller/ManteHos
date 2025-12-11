@@ -139,7 +139,6 @@
             // workOrderGroupBox
             // 
             this.workOrderGroupBox.Controls.Add(this.repairReportTextBox);
-            this.workOrderGroupBox.Controls.Add(this.createWorkOrderButton);
             this.workOrderGroupBox.Controls.Add(this.repairReportLabel);
             this.workOrderGroupBox.Controls.Add(this.endDateLabel);
             this.workOrderGroupBox.Controls.Add(this.startDateLabel);
@@ -250,7 +249,7 @@
             // 
             // createWorkOrderButton
             // 
-            this.createWorkOrderButton.Location = new System.Drawing.Point(604, 14);
+            this.createWorkOrderButton.Location = new System.Drawing.Point(12, 180);
             this.createWorkOrderButton.Name = "createWorkOrderButton";
             this.createWorkOrderButton.Size = new System.Drawing.Size(150, 35);
             this.createWorkOrderButton.TabIndex = 5;
@@ -276,6 +275,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(784, 535);
             this.Controls.Add(this.completeWorkOrderButton);
+            this.Controls.Add(this.createWorkOrderButton);
             this.Controls.Add(this.backButton);
             this.Controls.Add(this.availableOperatorsGroupBox);
             this.Controls.Add(this.assignedOperatorsGroupBox);

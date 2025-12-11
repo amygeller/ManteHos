@@ -58,6 +58,7 @@
             this.incidentsDataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.incidentsDataGridView.Size = new System.Drawing.Size(800, 450);
             this.incidentsDataGridView.TabIndex = 0;
+            this.incidentsDataGridView.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.incidentsDataGridView_CellDoubleClick);
             // 
             // incidentIdColumn
             // 
