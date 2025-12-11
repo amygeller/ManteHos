@@ -1,12 +1,5 @@
 ﻿using ManteHos.Services;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace ManteHosApp
@@ -16,26 +9,32 @@ namespace ManteHosApp
         public LoginForm(IManteHosService service) : base(service)
         {
             InitializeComponent();
-            this.service = service;
         }
-        public LoginForm() :base()
+
+        public LoginForm() : base()
         {
             InitializeComponent();
         }
 
         private void login_button_Click(object sender, EventArgs e)
         {
-            string loginName = username_input.Text;
+            string loginName = username_input.Text.Trim();
             string password = password_input.Text;
+
+            if (string.IsNullOrEmpty(loginName) || string.IsNullOrEmpty(password))
+            {
+                MessageBox.Show("Please enter username and password.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
             try
             {
                 service.Login(loginName, password);
 
-                // Login erfolgreich → HomeForm öffnen
+                // Login successful - open HomeForm
                 HomeForm home = new HomeForm(service);
                 home.Show();
-                this.Hide();
+                this.Close();
             }
             catch (ServiceException ex)
             {
@@ -45,7 +44,6 @@ namespace ManteHosApp
 
         private void LoginForm_Load(object sender, EventArgs e)
         {
-
         }
     }
 }

@@ -38,45 +38,41 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(154, 163);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Location = new System.Drawing.Point(80, 80);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(75, 13);
+            this.label1.Size = new System.Drawing.Size(58, 13);
             this.label1.TabIndex = 0;
-            this.label1.Text = "Username (id):";
+            this.label1.Text = "Username:";
+            // 
+            // username_input
+            // 
+            this.username_input.Location = new System.Drawing.Point(150, 77);
+            this.username_input.Name = "username_input";
+            this.username_input.Size = new System.Drawing.Size(180, 20);
+            this.username_input.TabIndex = 1;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(172, 207);
-            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label2.Location = new System.Drawing.Point(80, 120);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(56, 13);
-            this.label2.TabIndex = 1;
+            this.label2.TabIndex = 2;
             this.label2.Text = "Password:";
-            // 
-            // username_input
-            // 
-            this.username_input.Location = new System.Drawing.Point(231, 158);
-            this.username_input.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
-            this.username_input.Name = "username_input";
-            this.username_input.Size = new System.Drawing.Size(139, 20);
-            this.username_input.TabIndex = 2;
             // 
             // password_input
             // 
-            this.password_input.Location = new System.Drawing.Point(231, 202);
-            this.password_input.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.password_input.Location = new System.Drawing.Point(150, 117);
             this.password_input.Name = "password_input";
-            this.password_input.Size = new System.Drawing.Size(139, 20);
+            this.password_input.PasswordChar = '*';
+            this.password_input.Size = new System.Drawing.Size(180, 20);
             this.password_input.TabIndex = 3;
             // 
             // login_button
             // 
-            this.login_button.Location = new System.Drawing.Point(240, 243);
-            this.login_button.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.login_button.Location = new System.Drawing.Point(150, 160);
             this.login_button.Name = "login_button";
-            this.login_button.Size = new System.Drawing.Size(116, 26);
+            this.login_button.Size = new System.Drawing.Size(100, 30);
             this.login_button.TabIndex = 4;
             this.login_button.Text = "&Login";
             this.login_button.UseVisualStyleBackColor = true;
@@ -84,17 +80,21 @@
             // 
             // LoginForm
             // 
+            this.AcceptButton = this.login_button;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(600, 366);
+            this.ClientSize = new System.Drawing.Size(400, 250);
             this.Controls.Add(this.login_button);
             this.Controls.Add(this.password_input);
-            this.Controls.Add(this.username_input);
             this.Controls.Add(this.label2);
+            this.Controls.Add(this.username_input);
             this.Controls.Add(this.label1);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
             this.Name = "LoginForm";
-            this.Text = "Form1";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Login";
             this.Load += new System.EventHandler(this.LoginForm_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
