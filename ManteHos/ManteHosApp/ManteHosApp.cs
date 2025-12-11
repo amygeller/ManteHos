@@ -13,22 +13,17 @@ namespace ManteHosApp
 {
     public partial class ManteHosApp : ManteHosFormBase
     {
-        private LoginForm loginForm;
-        private ReportIncidentForm reportIncidentForm;
-        
-        public ManteHosApp(IManteHosService service):base(service)
+        private bool dbInitialized = false;
+
+        public ManteHosApp(IManteHosService service) : base(service)
         {
             InitializeComponent();
             this.service = service;
-            service.DBInitialization();
-            loginForm = new LoginForm(service);
-            reportIncidentForm = new ReportIncidentForm(service);
-            //loginForm.ShowDialog();
         }
+
         public ManteHosApp() : base()
         {
             InitializeComponent();
-           
         }
 
         private void ManteHosApp_Load(object sender, EventArgs e)
@@ -36,26 +31,23 @@ namespace ManteHosApp
 
         }
 
-        private void ManteHosApp_Click(object sender, EventArgs e)
+        private void initializeDbButton_Click(object sender, EventArgs e)
         {
-
+            service.DBInitialization();
+            dbInitialized = true;
+            MessageBox.Show("Database initialized successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void loginButton_Click(object sender, EventArgs e)
         {
-            loginForm.ShowDialog();
-          //  Application.DoEvents();
-        }
+            if (!dbInitialized)
+            {
+                MessageBox.Show("Please initialize the database first!", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
-        private void reportIncidentButton_Click(object sender, EventArgs e)
-        {
-            reportIncidentForm.ShowDialog();
-        }
-
-        private void LoginHomeButton_Click(object sender, EventArgs e)
-        {
+            LoginForm loginForm = new LoginForm(service);
             loginForm.ShowDialog();
-            service.GetLoggedRole();
         }
     }
 }
