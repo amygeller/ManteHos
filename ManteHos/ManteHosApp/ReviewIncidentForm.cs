@@ -15,8 +15,8 @@ namespace ManteHosApp
     public partial class ReviewIncidentForm : ManteHosFormBase
     {
         //private Form previousForm dont forget to implement previousForm when connecting all forms together
-        private List<Incident> incidents;
         private Incident selectedIncident;
+        
         public ReviewIncidentForm(IManteHosService service) : base (service) 
         {
             InitializeComponent();
@@ -34,16 +34,25 @@ namespace ManteHosApp
 
         }
 
-        private void ReviewIncidentForm_Load_1(object sender, EventArgs e)
+        private void ReviewIncidentForm_Load(object sender, EventArgs e)
         {
             LoadPendingIncidents();
+            //LoadAreas();
+            //LoadPriorities();
         }
 
+        //loading created incidents
         private void LoadPendingIncidents()
         {
             try
             {
-                incidents = service.GetIncidentsPendingReview().ToList();
+                incidentsListBox.Items.Clear();
+                var incidents = service.GetIncidentsPendingReview();
+
+                foreach (var i in incidents)
+                {
+                    incidentsListBox.DisplayMember = "Description";
+                }
 
             }
             catch (ServiceException ex)
@@ -52,4 +61,5 @@ namespace ManteHosApp
             }
         }
     }
+
 }

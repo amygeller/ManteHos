@@ -127,6 +127,7 @@
             this.Controls.Add(this.incidentsListBox);
             this.Name = "ReviewIncidentForm";
             this.Text = "ReviewIncidentForm";
+            this.Load += new System.EventHandler(this.ReviewIncidentForm_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
