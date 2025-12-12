@@ -81,6 +81,9 @@ namespace ManteHos.Services
             Part p3 = new Part("ClimaEst", 4, "Cristal Climalit de ventana estándar", 0, "Cristal 75x100cms", 200);
             AddPart(p3);
 
+            //need to make this populated
+            WorkOrder w1 = new WorkOrder();
+
             Commit();
 
         }
@@ -263,6 +266,7 @@ namespace ManteHos.Services
                 //return dal.GetWhere<WorkOrder>(w => w.EndDate == null && w.Operators.Any(operato => operato.Id == Logged.Id)).ToList();
             }
             throw new ServiceException("Only Operators can open work orders");
+            //need to add an exception if no work orders
         }
 
         public WorkOrder GetWorkOrder(int woID)
