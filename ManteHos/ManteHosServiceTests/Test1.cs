@@ -8,20 +8,26 @@ namespace ManteHosServiceTests
     [TestClass]
     public sealed class Test1
     {
-        public static IManteHosService service;
+        protected static IManteHosService service;
         public static TestContext TestContext { get; private set; }
 
-        [TestCleanup()]
-        public void TestCleanup()
+        [ClassCleanup]
+        public static void ClassCleanup()
         {
         }
 
-        [ClassInitialize()]
+        [ClassInitialize]
         public static void ClassInitialize(TestContext testContext)
         {
             TestContext = testContext;
             service = new ManteHosService(new EntityFrameworkDAL(new ManteHosDbContext()));
             service.DBInitialization();
+        }
+
+        [TestMethod]
+        public void SampleTest()
+        {
+            Assert.AreEqual(1, 1);
         }
 
         [TestMethod]
