@@ -1,15 +1,17 @@
 ﻿using ManteHos.Entities;
 using ManteHos.Persistence;
 using ManteHos.Services;
-using static Microsoft.ApplicationInsights.MetricDimensionNames.TelemetryContext;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System;
 
 namespace ManteHosServiceTests
 {
     [TestClass]
     public sealed class Test1
     {
-        protected static IManteHosService service;
-        public static TestContext TestContext { get; private set; }
+        private static IManteHosService service;
+        // Not needed
+        //public static TestContext TestContext { get; private set; }
 
         [ClassCleanup]
         public static void ClassCleanup()
@@ -19,7 +21,8 @@ namespace ManteHosServiceTests
         [ClassInitialize]
         public static void ClassInitialize(TestContext testContext)
         {
-            TestContext = testContext;
+            // Not Needed
+            //TestContext = testContext;
             service = new ManteHosService(new EntityFrameworkDAL(new ManteHosDbContext()));
             service.DBInitialization();
         }
