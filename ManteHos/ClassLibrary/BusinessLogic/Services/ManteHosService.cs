@@ -82,7 +82,11 @@ namespace ManteHos.Services
             AddPart(p3);
 
             //need to make this populated
-            WorkOrder w1 = new WorkOrder();
+
+            WorkOrder w1 = new WorkOrder(new DateTime(2025, 11, 5), new Incident());
+            w1.AddOperator(op1);
+            //dal.Insert<WorkOrder>(w1);
+            
 
             Commit();
 
