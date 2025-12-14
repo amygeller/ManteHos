@@ -16,6 +16,8 @@ namespace ManteHosApp
     {
         CloseWorkOrderForm closeWOForm;
         AssignWorkOrderForm assignWOForm;
+        ReportIncidentForm reportIncidentForm;
+        ReviewIncidentForm reviewIncidentForm;
         ManteHosApp manteHosApp;
         public HomeForm(IManteHosService service) : base(service)
         {
@@ -64,22 +66,34 @@ namespace ManteHosApp
         {
             closeWOForm = new CloseWorkOrderForm(service);
             closeWOForm.Show();
-            this.Hide();
+            //this.Hide();
         }
 
         private void btnAssignWorkOrder_Click(object sender, EventArgs e)
         {
             assignWOForm = new AssignWorkOrderForm(service);
             assignWOForm.Show();
-            this.Hide();
+            //this.Hide();
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void button1_Click(object sender, EventArgs e) //Logout Button
         {
             service.Logout();
             manteHosApp = new ManteHosApp(service);
             manteHosApp.Show();
             this.Hide();
+        }
+
+        private void btnReportIncident_Click(object sender, EventArgs e)
+        {
+            reportIncidentForm = new ReportIncidentForm(service);
+            reportIncidentForm.Show();
+        }
+
+        private void btnReviewIncident_Click(object sender, EventArgs e)
+        {
+            reviewIncidentForm = new ReviewIncidentForm(service);
+            reviewIncidentForm.Show();
         }
     }
 }
