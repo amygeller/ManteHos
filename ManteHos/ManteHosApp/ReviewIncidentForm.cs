@@ -78,7 +78,9 @@ namespace ManteHosApp
         private void LoadPriorities()
         {
             priorityComboBox.Items.Clear();
-            priorityComboBox.Items.AddRange(Enum.GetNames(typeof(Priority)));
+
+            string[] priorities = Enum.GetNames(typeof(Priority));
+            priorityComboBox.Items.AddRange(priorities);
         }
 
         private void incidentsListBox_SelectedIndexChanged(object sender, EventArgs e)
