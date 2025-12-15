@@ -207,15 +207,15 @@ namespace ManteHosApp
 
         }
 
-       // private void cancelButton_Click(object sender, EventArgs e)
-        //{
+       private void cancelButton_Click(object sender, EventArgs e)
+       {
         //    if(previousForm != null)
         //    {
          //       previousForm.Show();
         //    }
 
         //    this.Close();
-       // }
+       }
 
         private void rejectionReasonTextBox_TextChanged(object sender, EventArgs e)
         {
