@@ -43,8 +43,13 @@ namespace ManteHos.Entities
 
         public void Close(DateTime endDate, string RepairReport)
         {
-            this.EndDate = endDate;
-            this.RepairReport = RepairReport;
+            if(endDate > DateTime.Now){
+                throw new ServiceException("The end date can not be in the future");
+            } else { this.EndDate = endDate; }
+
+            if (RepairReport == null){  throw new ServiceException("Please enter a repair report"); }
+            else {  this.RepairReport = RepairReport; }
+
             //loop through used parts to see if any needed = false
             if (UsedParts.Any(upart => upart.Needed)) //Any returns true if NOT empty
             {

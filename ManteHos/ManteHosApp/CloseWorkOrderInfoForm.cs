@@ -39,7 +39,19 @@ namespace ManteHosApp
 
         private void CloseWorkOrderInfoForm_Load(object sender, EventArgs e)
         {
-            ICollection<UsedPart> part = workOrder.UsedParts;
+            lblWOId.Text = $"Work Order ID: {this.workOrder.Id}";
+            lblStartDate.Text = $"StartDate: {this.workOrder.StartDate.ToShortDateString()}";
+            lblIncident.Text = $"Incident ID: {this.workOrder.Incident.Id}";
+            txtIncidentDescription.Text = this.workOrder.Incident.Description;
+            dtpEndDate.Value= DateTime.Now;
+
+
+            ICollection<UsedPart> part = this.workOrder.UsedParts;
+            UsedPartsGroupLoad(part);
+        }
+
+        private void UsedPartsGroupLoad(ICollection<UsedPart> part)
+        {
             if (part != null)
             {
                 BindingList<UsedPartDisplay> bindingList = new BindingList<UsedPartDisplay>();
@@ -53,12 +65,13 @@ namespace ManteHosApp
                     });
                 UsedPartsBindingSource.DataSource = bindingList;
 
-                
+
                 float totalCost = workOrder.UsedParts.Sum(up => up.Part.UnitPrice * up.Quantity);
                 lblTotalCost.Text = $"Total Cost: {totalCost}";
 
                 grpUsedParts.Visible = true;
-            } else
+            }
+            else
             {
                 grpUsedParts.Visible = false;
             }
@@ -67,6 +80,13 @@ namespace ManteHosApp
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            string description = txtDescription.Text;
+            DateTime end = dtpEndDate.Value;
+            this.workOrder.Close(end, description);
         }
     }
     //I am creating this class to use instead of the anonymous binding list, so that I can have info from usedpart and part
