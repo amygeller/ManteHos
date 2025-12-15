@@ -14,14 +14,14 @@ namespace ManteHosApp
 {
     public partial class ReviewIncidentForm : ManteHosFormBase
     {
-        private Form previousForm; //dont forget to implement previousForm when connecting all forms together
+        //private Form previousForm; //dont forget to implement previousForm when connecting all forms together
         private Incident selectedIncident;
         
-        public ReviewIncidentForm(IManteHosService service, Form previousForm) : base (service) 
+        public ReviewIncidentForm(IManteHosService service) : base (service) //previous form
         {
             InitializeComponent();
             this.service = service;
-            this.previousForm = previousForm;
+            //this.previousForm = previousForm;
         }
         public ReviewIncidentForm() : base()
         {
@@ -37,7 +37,11 @@ namespace ManteHosApp
 
         private void ReviewIncidentForm_Load(object sender, EventArgs e)
         {
-            LoadPendingIncidents();
+            incidentsListBox.Visible = false;
+            rejectionReasonLabel.Visible = false;
+            rejectionReasonTextBox.Visible = false;
+
+            //LoadPendingIncidents();
             LoadAreas();
             LoadPriorities();
         }
@@ -66,10 +70,10 @@ namespace ManteHosApp
 
         private void LoadAreas()
         {
+            areaComboBox.Items.Clear();
             IEnumerable<Incident> incidents = service.GetIncidentsPendingReview();
 
             IEnumerable<string> areaNames = incidents.Where(i => i.Area != null).Select(i => i.Area.Name).Distinct();
-
             foreach(string name in areaNames)
             {
                 areaComboBox.Items.Add(name);
@@ -78,7 +82,7 @@ namespace ManteHosApp
 
         private void LoadPriorities()
         {
-            priorityComboBox.Items.Clear();
+            //priorityComboBox.Items.Clear();
 
             string[] priorities = Enum.GetNames(typeof(Priority));
             priorityComboBox.Items.AddRange(priorities);
@@ -86,23 +90,16 @@ namespace ManteHosApp
 
         private void incidentsListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            selectedIncident = (Incident)incidentsListBox.SelectedItem; 
-            if(selectedIncident == null)
+            if(incidentsListBox.SelectedItem == null)
             {
                 return;
             }
 
-            descriptionTextBox.Text = selectedIncident.Description;
-            departmentTextBox.Text = selectedIncident.Department;
-            dateTextBox.Text = selectedIncident.ReportDate.ToString("yyyy-MM-dd");
+            Incident incident = (Incident)incidentsListBox.SelectedItem;
 
-            //reset UI
-           // acceptButton.Checked = false;
-           // rejectButton.Checked = false;
-
-           // areaComboBox.Enabled = false;
-           // priorityComboBox.Enabled = false;
-          //  rejectionReasonTextBox.Enabled = false;
+            descriptionTextBox.Text = incident.Description;
+            dateTextBox.Text = incident.ReportDate.ToString("yyyy-MM-dd");
+            departmentTextBox.Text = incident.Department;
           
         }
 
@@ -110,9 +107,12 @@ namespace ManteHosApp
         {
             if(acceptButton.Checked)
             {
-                areaComboBox.Enabled = true;
-                priorityComboBox.Enabled = true;
-                rejectionReasonTextBox.Enabled = false;
+               // areaComboBox.Enabled = true;
+               // priorityComboBox.Enabled = true;
+               // rejectionReasonTextBox.Enabled = false;
+
+                rejectionReasonTextBox.Visible = false;
+                rejectionReasonLabel.Visible = false;
             }
         }
 
@@ -120,9 +120,12 @@ namespace ManteHosApp
         {
             if(rejectButton.Checked)
             {
-                areaComboBox.Enabled = false;
-                priorityComboBox.Enabled = false;
-                rejectionReasonTextBox.Enabled = true;
+                rejectionReasonLabel.Visible = true;
+                rejectionReasonTextBox.Visible = false;
+
+               // areaComboBox.Enabled = false;
+               // priorityComboBox.Enabled = false;
+               // rejectionReasonTextBox.Enabled = true;
             }
         }
 
@@ -171,8 +174,10 @@ namespace ManteHosApp
                     return;
                 }
 
-                LoadPendingIncidents();
+                // LoadPendingIncidents();
                 ClearUI();
+                incidentsListBox.Visible = false;
+              
 
    
 
@@ -186,26 +191,71 @@ namespace ManteHosApp
 
         private void ClearUI()
         {
+            selectedIncident = null;
+            incidentsListBox.Items.Clear();
+
             descriptionTextBox.Clear();
             departmentTextBox.Clear();
             dateTextBox.Clear();
+
             rejectionReasonTextBox.Clear();
+            rejectionReasonLabel.Visible = false;
+            rejectionReasonTextBox.Visible = false;
 
             acceptButton.Checked = false;
             rejectButton.Checked = false;
 
-            areaComboBox.Text = "";
-            priorityComboBox.Text = "";
         }
 
-        private void cancelButton_Click(object sender, EventArgs e)
+       // private void cancelButton_Click(object sender, EventArgs e)
+        //{
+        //    if(previousForm != null)
+        //    {
+         //       previousForm.Show();
+        //    }
+
+        //    this.Close();
+       // }
+
+        private void rejectionReasonTextBox_TextChanged(object sender, EventArgs e)
         {
-            if(previousForm != null)
+
+        }
+
+        private void areaComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            TryLoadFilteredIncidents();
+        }
+
+        private void priorityComboBox_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+            TryLoadFilteredIncidents();
+        }
+
+        private void TryLoadFilteredIncidents()
+        {
+            if(string.IsNullOrWhiteSpace(areaComboBox.Text) || string.IsNullOrWhiteSpace(priorityComboBox.Text))
             {
-                previousForm.Show();
+                return;
             }
 
-            this.Close();
+            incidentsListBox.Items.Clear();
+            incidentsListBox.Visible = true;
+
+            IEnumerable<Incident> incidents = service.GetIncidentsPendingReview();
+
+            string selectedArea = areaComboBox.Text;
+            Priority selectedPriority = (Priority)Enum.Parse(typeof(Priority), priorityComboBox.Text);
+
+            IEnumerable<Incident> filteredIncidents = incidents.Where(i => i.Area != null && i.Area.Name == selectedArea
+            && i.Priority == selectedPriority);
+
+            foreach(Incident incident in filteredIncidents)
+            {
+                incidentsListBox.Items.Add(incident);
+            }
+
+            incidentsListBox.DisplayMember = "Id";
         }
     }
 }

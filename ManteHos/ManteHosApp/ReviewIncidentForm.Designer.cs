@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ReviewIncidentForm));
             this.incidentsListBox = new System.Windows.Forms.ListBox();
             this.descriptionLabel = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
@@ -45,6 +46,7 @@
             this.areaLabel = new System.Windows.Forms.Label();
             this.priorityLevelLabel = new System.Windows.Forms.Label();
             this.cancelButton = new System.Windows.Forms.Button();
+            this.rejectionReasonLabel = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // incidentsListBox
@@ -60,6 +62,7 @@
             // 
             this.descriptionLabel.AccessibleRole = System.Windows.Forms.AccessibleRole.None;
             this.descriptionLabel.AutoSize = true;
+            this.descriptionLabel.BackColor = System.Drawing.Color.Transparent;
             this.descriptionLabel.Location = new System.Drawing.Point(164, 132);
             this.descriptionLabel.Name = "descriptionLabel";
             this.descriptionLabel.Size = new System.Drawing.Size(60, 13);
@@ -69,6 +72,7 @@
             // label1
             // 
             this.label1.AutoSize = true;
+            this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Location = new System.Drawing.Point(194, 162);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(30, 13);
@@ -78,6 +82,7 @@
             // Department
             // 
             this.Department.AutoSize = true;
+            this.Department.BackColor = System.Drawing.Color.Transparent;
             this.Department.Location = new System.Drawing.Point(162, 193);
             this.Department.Name = "Department";
             this.Department.Size = new System.Drawing.Size(62, 13);
@@ -87,25 +92,27 @@
             // acceptButton
             // 
             this.acceptButton.AutoSize = true;
+            this.acceptButton.BackColor = System.Drawing.Color.LightGray;
             this.acceptButton.Location = new System.Drawing.Point(292, 285);
             this.acceptButton.Name = "acceptButton";
             this.acceptButton.Size = new System.Drawing.Size(59, 17);
             this.acceptButton.TabIndex = 4;
             this.acceptButton.TabStop = true;
             this.acceptButton.Text = "Accept";
-            this.acceptButton.UseVisualStyleBackColor = true;
+            this.acceptButton.UseVisualStyleBackColor = false;
             this.acceptButton.CheckedChanged += new System.EventHandler(this.acceptButton_CheckedChanged);
             // 
             // rejectButton
             // 
             this.rejectButton.AutoSize = true;
+            this.rejectButton.BackColor = System.Drawing.Color.LightGray;
             this.rejectButton.Location = new System.Drawing.Point(442, 285);
             this.rejectButton.Name = "rejectButton";
             this.rejectButton.Size = new System.Drawing.Size(56, 17);
             this.rejectButton.TabIndex = 5;
             this.rejectButton.TabStop = true;
             this.rejectButton.Text = "Reject";
-            this.rejectButton.UseVisualStyleBackColor = true;
+            this.rejectButton.UseVisualStyleBackColor = false;
             this.rejectButton.CheckedChanged += new System.EventHandler(this.rejectButton_CheckedChanged);
             // 
             // priorityComboBox
@@ -115,6 +122,7 @@
             this.priorityComboBox.Name = "priorityComboBox";
             this.priorityComboBox.Size = new System.Drawing.Size(121, 21);
             this.priorityComboBox.TabIndex = 7;
+            this.priorityComboBox.SelectedIndexChanged += new System.EventHandler(this.priorityComboBox_SelectedIndexChanged_1);
             // 
             // areaComboBox
             // 
@@ -123,6 +131,7 @@
             this.areaComboBox.Name = "areaComboBox";
             this.areaComboBox.Size = new System.Drawing.Size(121, 21);
             this.areaComboBox.TabIndex = 8;
+            this.areaComboBox.SelectedIndexChanged += new System.EventHandler(this.areaComboBox_SelectedIndexChanged);
             // 
             // descriptionTextBox
             // 
@@ -147,11 +156,13 @@
             // 
             // rejectionReasonTextBox
             // 
-            this.rejectionReasonTextBox.Location = new System.Drawing.Point(454, 308);
+            this.rejectionReasonTextBox.BackColor = System.Drawing.SystemColors.Window;
+            this.rejectionReasonTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.rejectionReasonTextBox.Location = new System.Drawing.Point(511, 307);
             this.rejectionReasonTextBox.Name = "rejectionReasonTextBox";
-            this.rejectionReasonTextBox.Size = new System.Drawing.Size(100, 20);
+            this.rejectionReasonTextBox.Size = new System.Drawing.Size(100, 13);
             this.rejectionReasonTextBox.TabIndex = 12;
-            this.rejectionReasonTextBox.Text = "Rejection Reason:";
+            this.rejectionReasonTextBox.TextChanged += new System.EventHandler(this.rejectionReasonTextBox_TextChanged);
             // 
             // saveButton
             // 
@@ -166,6 +177,7 @@
             // reviewIncidentLabel
             // 
             this.reviewIncidentLabel.AutoSize = true;
+            this.reviewIncidentLabel.BackColor = System.Drawing.Color.LightGray;
             this.reviewIncidentLabel.Location = new System.Drawing.Point(353, 26);
             this.reviewIncidentLabel.Name = "reviewIncidentLabel";
             this.reviewIncidentLabel.Size = new System.Drawing.Size(99, 13);
@@ -175,6 +187,7 @@
             // areaLabel
             // 
             this.areaLabel.AutoSize = true;
+            this.areaLabel.BackColor = System.Drawing.Color.Transparent;
             this.areaLabel.Location = new System.Drawing.Point(144, 84);
             this.areaLabel.Name = "areaLabel";
             this.areaLabel.Size = new System.Drawing.Size(80, 13);
@@ -184,6 +197,7 @@
             // priorityLevelLabel
             // 
             this.priorityLevelLabel.AutoSize = true;
+            this.priorityLevelLabel.BackColor = System.Drawing.Color.Transparent;
             this.priorityLevelLabel.Location = new System.Drawing.Point(377, 84);
             this.priorityLevelLabel.Name = "priorityLevelLabel";
             this.priorityLevelLabel.Size = new System.Drawing.Size(112, 13);
@@ -200,11 +214,25 @@
             this.cancelButton.UseVisualStyleBackColor = true;
             this.cancelButton.Click += new System.EventHandler(this.cancelButton_Click);
             // 
+            // rejectionReasonLabel
+            // 
+            this.rejectionReasonLabel.AutoSize = true;
+            this.rejectionReasonLabel.BackColor = System.Drawing.Color.LightGray;
+            this.rejectionReasonLabel.Location = new System.Drawing.Point(451, 307);
+            this.rejectionReasonLabel.Name = "rejectionReasonLabel";
+            this.rejectionReasonLabel.Size = new System.Drawing.Size(47, 13);
+            this.rejectionReasonLabel.TabIndex = 18;
+            this.rejectionReasonLabel.Text = "Reason:";
+            // 
             // ReviewIncidentForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.Snow;
+            this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
+            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.rejectionReasonLabel);
             this.Controls.Add(this.cancelButton);
             this.Controls.Add(this.priorityLevelLabel);
             this.Controls.Add(this.areaLabel);
@@ -249,5 +277,6 @@
         private System.Windows.Forms.Label areaLabel;
         private System.Windows.Forms.Label priorityLevelLabel;
         private System.Windows.Forms.Button cancelButton;
+        private System.Windows.Forms.Label rejectionReasonLabel;
     }
 }
