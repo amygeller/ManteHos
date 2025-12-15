@@ -14,13 +14,14 @@ namespace ManteHosApp
 {
     public partial class ReviewIncidentForm : ManteHosFormBase
     {
-        //private Form previousForm dont forget to implement previousForm when connecting all forms together
+        private Form previousForm; //dont forget to implement previousForm when connecting all forms together
         private Incident selectedIncident;
         
-        public ReviewIncidentForm(IManteHosService service) : base (service) 
+        public ReviewIncidentForm(IManteHosService service, Form previousForm) : base (service) 
         {
             InitializeComponent();
             this.service = service;
+            this.previousForm = previousForm;
         }
         public ReviewIncidentForm() : base()
         {
@@ -37,8 +38,8 @@ namespace ManteHosApp
         private void ReviewIncidentForm_Load(object sender, EventArgs e)
         {
             LoadPendingIncidents();
-            //LoadAreas();
-            //LoadPriorities();
+            LoadAreas();
+            LoadPriorities();
         }
 
         //loading created incidents
@@ -114,6 +115,97 @@ namespace ManteHosApp
                 rejectionReasonTextBox.Enabled = false;
             }
         }
-    }
 
+        private void rejectButton_CheckedChanged(object sender, EventArgs e)
+        {
+            if(rejectButton.Checked)
+            {
+                areaComboBox.Enabled = false;
+                priorityComboBox.Enabled = false;
+                rejectionReasonTextBox.Enabled = true;
+            }
+        }
+
+        private void saveButton_Click(object sender, EventArgs e)
+        {
+            if(selectedIncident == null)
+            {
+                MessageBox.Show("Please select another incident.");
+                return;
+            }
+
+            try
+            {
+                if (acceptButton.Checked)
+                {
+                    string areaName = areaComboBox.Text;
+                    string priorityText = priorityComboBox.Text;
+
+                    if (string.IsNullOrWhiteSpace(areaName) || string.IsNullOrWhiteSpace(priorityText))
+                    {
+                        MessageBox.Show("Area and Priority must both be provided");
+                        return;
+                    }
+
+                    Priority priority = (Priority)Enum.Parse(typeof(Priority), priorityText);
+                    service.AcceptIncident(selectedIncident.Id, areaName, priority);
+
+                    MessageBox.Show("Incident accepted.");
+                }
+                else if (rejectButton.Checked)
+                {
+                    string reason = rejectionReasonTextBox.Text;
+
+                    if (string.IsNullOrWhiteSpace(reason))
+                    {
+                        MessageBox.Show("Please provide a rejection reason");
+                        return;
+                    }
+
+                    service.RejectIncident(selectedIncident.Id, reason);
+                    MessageBox.Show("Incident rejected");
+                }
+                else
+                {
+                    MessageBox.Show("Please select Accept or Reject.");
+                    return;
+                }
+
+                LoadPendingIncidents();
+                ClearUI();
+
+   
+
+            }
+            catch(ServiceException ex)
+            {
+                MessageBox.Show(ex.Message, "Error");
+            }
+
+        }
+
+        private void ClearUI()
+        {
+            descriptionTextBox.Clear();
+            departmentTextBox.Clear();
+            dateTextBox.Clear();
+            rejectionReasonTextBox.Clear();
+
+            acceptButton.Checked = false;
+            rejectButton.Checked = false;
+
+            areaComboBox.Text = "";
+            priorityComboBox.Text = "";
+        }
+
+        private void cancelButton_Click(object sender, EventArgs e)
+        {
+            if(previousForm != null)
+            {
+                previousForm.Show();
+            }
+
+            this.Close();
+        }
+    }
 }

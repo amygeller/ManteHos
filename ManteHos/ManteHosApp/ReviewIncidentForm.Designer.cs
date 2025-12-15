@@ -34,19 +34,23 @@
             this.Department = new System.Windows.Forms.Label();
             this.acceptButton = new System.Windows.Forms.RadioButton();
             this.rejectButton = new System.Windows.Forms.RadioButton();
-            this.areaTextBox = new System.Windows.Forms.TextBox();
             this.priorityComboBox = new System.Windows.Forms.ComboBox();
             this.areaComboBox = new System.Windows.Forms.ComboBox();
             this.descriptionTextBox = new System.Windows.Forms.TextBox();
             this.departmentTextBox = new System.Windows.Forms.TextBox();
             this.dateTextBox = new System.Windows.Forms.TextBox();
             this.rejectionReasonTextBox = new System.Windows.Forms.TextBox();
+            this.saveButton = new System.Windows.Forms.Button();
+            this.reviewIncidentLabel = new System.Windows.Forms.Label();
+            this.areaLabel = new System.Windows.Forms.Label();
+            this.priorityLevelLabel = new System.Windows.Forms.Label();
+            this.cancelButton = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // incidentsListBox
             // 
             this.incidentsListBox.FormattingEnabled = true;
-            this.incidentsListBox.Location = new System.Drawing.Point(435, 162);
+            this.incidentsListBox.Location = new System.Drawing.Point(496, 141);
             this.incidentsListBox.Name = "incidentsListBox";
             this.incidentsListBox.Size = new System.Drawing.Size(120, 95);
             this.incidentsListBox.TabIndex = 0;
@@ -56,7 +60,7 @@
             // 
             this.descriptionLabel.AccessibleRole = System.Windows.Forms.AccessibleRole.None;
             this.descriptionLabel.AutoSize = true;
-            this.descriptionLabel.Location = new System.Drawing.Point(274, 162);
+            this.descriptionLabel.Location = new System.Drawing.Point(164, 132);
             this.descriptionLabel.Name = "descriptionLabel";
             this.descriptionLabel.Size = new System.Drawing.Size(60, 13);
             this.descriptionLabel.TabIndex = 1;
@@ -65,7 +69,7 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(251, 221);
+            this.label1.Location = new System.Drawing.Point(194, 162);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(30, 13);
             this.label1.TabIndex = 2;
@@ -74,7 +78,7 @@
             // Department
             // 
             this.Department.AutoSize = true;
-            this.Department.Location = new System.Drawing.Point(298, 263);
+            this.Department.Location = new System.Drawing.Point(162, 193);
             this.Department.Name = "Department";
             this.Department.Size = new System.Drawing.Size(62, 13);
             this.Department.TabIndex = 3;
@@ -83,7 +87,7 @@
             // acceptButton
             // 
             this.acceptButton.AutoSize = true;
-            this.acceptButton.Location = new System.Drawing.Point(455, 308);
+            this.acceptButton.Location = new System.Drawing.Point(292, 285);
             this.acceptButton.Name = "acceptButton";
             this.acceptButton.Size = new System.Drawing.Size(59, 17);
             this.acceptButton.TabIndex = 4;
@@ -95,26 +99,19 @@
             // rejectButton
             // 
             this.rejectButton.AutoSize = true;
-            this.rejectButton.Location = new System.Drawing.Point(274, 308);
+            this.rejectButton.Location = new System.Drawing.Point(442, 285);
             this.rejectButton.Name = "rejectButton";
             this.rejectButton.Size = new System.Drawing.Size(56, 17);
             this.rejectButton.TabIndex = 5;
             this.rejectButton.TabStop = true;
             this.rejectButton.Text = "Reject";
             this.rejectButton.UseVisualStyleBackColor = true;
-            // 
-            // areaTextBox
-            // 
-            this.areaTextBox.Location = new System.Drawing.Point(653, 221);
-            this.areaTextBox.Name = "areaTextBox";
-            this.areaTextBox.Size = new System.Drawing.Size(100, 20);
-            this.areaTextBox.TabIndex = 6;
-            this.areaTextBox.Text = "area";
+            this.rejectButton.CheckedChanged += new System.EventHandler(this.rejectButton_CheckedChanged);
             // 
             // priorityComboBox
             // 
             this.priorityComboBox.FormattingEnabled = true;
-            this.priorityComboBox.Location = new System.Drawing.Point(386, 61);
+            this.priorityComboBox.Location = new System.Drawing.Point(495, 84);
             this.priorityComboBox.Name = "priorityComboBox";
             this.priorityComboBox.Size = new System.Drawing.Size(121, 21);
             this.priorityComboBox.TabIndex = 7;
@@ -129,45 +126,96 @@
             // 
             // descriptionTextBox
             // 
-            this.descriptionTextBox.Location = new System.Drawing.Point(315, 178);
+            this.descriptionTextBox.Location = new System.Drawing.Point(230, 129);
             this.descriptionTextBox.Name = "descriptionTextBox";
             this.descriptionTextBox.Size = new System.Drawing.Size(100, 20);
             this.descriptionTextBox.TabIndex = 9;
             // 
             // departmentTextBox
             // 
-            this.departmentTextBox.Location = new System.Drawing.Point(366, 263);
+            this.departmentTextBox.Location = new System.Drawing.Point(230, 190);
             this.departmentTextBox.Name = "departmentTextBox";
             this.departmentTextBox.Size = new System.Drawing.Size(100, 20);
             this.departmentTextBox.TabIndex = 10;
             // 
             // dateTextBox
             // 
-            this.dateTextBox.Location = new System.Drawing.Point(301, 221);
+            this.dateTextBox.Location = new System.Drawing.Point(230, 162);
             this.dateTextBox.Name = "dateTextBox";
             this.dateTextBox.Size = new System.Drawing.Size(100, 20);
             this.dateTextBox.TabIndex = 11;
             // 
             // rejectionReasonTextBox
             // 
-            this.rejectionReasonTextBox.Location = new System.Drawing.Point(653, 295);
+            this.rejectionReasonTextBox.Location = new System.Drawing.Point(454, 308);
             this.rejectionReasonTextBox.Name = "rejectionReasonTextBox";
             this.rejectionReasonTextBox.Size = new System.Drawing.Size(100, 20);
             this.rejectionReasonTextBox.TabIndex = 12;
             this.rejectionReasonTextBox.Text = "Rejection Reason:";
+            // 
+            // saveButton
+            // 
+            this.saveButton.Location = new System.Drawing.Point(677, 327);
+            this.saveButton.Name = "saveButton";
+            this.saveButton.Size = new System.Drawing.Size(75, 23);
+            this.saveButton.TabIndex = 13;
+            this.saveButton.Text = "Save";
+            this.saveButton.UseVisualStyleBackColor = true;
+            this.saveButton.Click += new System.EventHandler(this.saveButton_Click);
+            // 
+            // reviewIncidentLabel
+            // 
+            this.reviewIncidentLabel.AutoSize = true;
+            this.reviewIncidentLabel.Location = new System.Drawing.Point(353, 26);
+            this.reviewIncidentLabel.Name = "reviewIncidentLabel";
+            this.reviewIncidentLabel.Size = new System.Drawing.Size(99, 13);
+            this.reviewIncidentLabel.TabIndex = 14;
+            this.reviewIncidentLabel.Text = "Review an Incident";
+            // 
+            // areaLabel
+            // 
+            this.areaLabel.AutoSize = true;
+            this.areaLabel.Location = new System.Drawing.Point(144, 84);
+            this.areaLabel.Name = "areaLabel";
+            this.areaLabel.Size = new System.Drawing.Size(80, 13);
+            this.areaLabel.TabIndex = 15;
+            this.areaLabel.Text = "Select an Area:";
+            // 
+            // priorityLevelLabel
+            // 
+            this.priorityLevelLabel.AutoSize = true;
+            this.priorityLevelLabel.Location = new System.Drawing.Point(377, 84);
+            this.priorityLevelLabel.Name = "priorityLevelLabel";
+            this.priorityLevelLabel.Size = new System.Drawing.Size(112, 13);
+            this.priorityLevelLabel.TabIndex = 16;
+            this.priorityLevelLabel.Text = "Select a Priority Level:";
+            // 
+            // cancelButton
+            // 
+            this.cancelButton.Location = new System.Drawing.Point(46, 327);
+            this.cancelButton.Name = "cancelButton";
+            this.cancelButton.Size = new System.Drawing.Size(75, 23);
+            this.cancelButton.TabIndex = 17;
+            this.cancelButton.Text = "Cancel";
+            this.cancelButton.UseVisualStyleBackColor = true;
+            this.cancelButton.Click += new System.EventHandler(this.cancelButton_Click);
             // 
             // ReviewIncidentForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.cancelButton);
+            this.Controls.Add(this.priorityLevelLabel);
+            this.Controls.Add(this.areaLabel);
+            this.Controls.Add(this.reviewIncidentLabel);
+            this.Controls.Add(this.saveButton);
             this.Controls.Add(this.rejectionReasonTextBox);
             this.Controls.Add(this.dateTextBox);
             this.Controls.Add(this.departmentTextBox);
             this.Controls.Add(this.descriptionTextBox);
             this.Controls.Add(this.areaComboBox);
             this.Controls.Add(this.priorityComboBox);
-            this.Controls.Add(this.areaTextBox);
             this.Controls.Add(this.rejectButton);
             this.Controls.Add(this.acceptButton);
             this.Controls.Add(this.Department);
@@ -190,12 +238,16 @@
         private System.Windows.Forms.Label Department;
         private System.Windows.Forms.RadioButton acceptButton;
         private System.Windows.Forms.RadioButton rejectButton;
-        private System.Windows.Forms.TextBox areaTextBox;
         private System.Windows.Forms.ComboBox priorityComboBox;
         private System.Windows.Forms.ComboBox areaComboBox;
         private System.Windows.Forms.TextBox descriptionTextBox;
         private System.Windows.Forms.TextBox departmentTextBox;
         private System.Windows.Forms.TextBox dateTextBox;
         private System.Windows.Forms.TextBox rejectionReasonTextBox;
+        private System.Windows.Forms.Button saveButton;
+        private System.Windows.Forms.Label reviewIncidentLabel;
+        private System.Windows.Forms.Label areaLabel;
+        private System.Windows.Forms.Label priorityLevelLabel;
+        private System.Windows.Forms.Button cancelButton;
     }
 }
