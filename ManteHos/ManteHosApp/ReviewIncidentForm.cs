@@ -96,12 +96,12 @@ namespace ManteHosApp
             dateTextBox.Text = selectedIncident.ReportDate.ToString("yyyy-MM-dd");
 
             //reset UI
-            acceptButton.Checked = false;
-            rejectButton.Checked = false;
+           // acceptButton.Checked = false;
+           // rejectButton.Checked = false;
 
-            areaComboBox.Enabled = false;
-            priorityComboBox.Enabled = false;
-            rejectionReasonTextBox.Enabled = false;
+           // areaComboBox.Enabled = false;
+           // priorityComboBox.Enabled = false;
+          //  rejectionReasonTextBox.Enabled = false;
           
         }
     }
