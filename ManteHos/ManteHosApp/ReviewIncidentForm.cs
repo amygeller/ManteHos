@@ -28,13 +28,6 @@ namespace ManteHosApp
             InitializeComponent();
         }
 
-      
-
-        private void priorityComboBox_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
         private void ReviewIncidentForm_Load(object sender, EventArgs e)
         {
             incidentsListBox.Visible = false;
@@ -44,28 +37,6 @@ namespace ManteHosApp
             //LoadPendingIncidents();
             LoadAreas();
             LoadPriorities();
-        }
-
-        //loading created incidents
-        private void LoadPendingIncidents()
-        {
-            try
-            {
-                incidentsListBox.Items.Clear();
-                IEnumerable<Incident> incidents = service.GetIncidentsPendingReview();
-
-                foreach (Incident incident in incidents)
-                {
-                    incidentsListBox.Items.Add(incident);
-                }
-
-                incidentsListBox.DisplayMember = "Description";
-
-            }
-            catch (ServiceException ex)
-            {
-                MessageBox.Show(ex.Message, "Error");
-            }
         }
 
         private void LoadAreas()
@@ -96,6 +67,7 @@ namespace ManteHosApp
             }
 
             Incident incident = (Incident)incidentsListBox.SelectedItem;
+            selectedIncident = incident;
 
             descriptionTextBox.Text = incident.Description;
             dateTextBox.Text = incident.ReportDate.ToString("yyyy-MM-dd");
@@ -121,7 +93,7 @@ namespace ManteHosApp
             if(rejectButton.Checked)
             {
                 rejectionReasonLabel.Visible = true;
-                rejectionReasonTextBox.Visible = false;
+                rejectionReasonTextBox.Visible = true;
 
                // areaComboBox.Enabled = false;
                // priorityComboBox.Enabled = false;
