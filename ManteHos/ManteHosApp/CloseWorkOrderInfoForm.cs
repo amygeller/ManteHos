@@ -28,7 +28,12 @@ namespace ManteHosApp
 
             //loading all of the workOrder attributes
 
-            
+            if (workOrder.UsedParts != null)
+            {
+                grpUsedParts.Visible = true;
+                float totalCost = workOrder.UsedParts.Sum(up => up.Part.UnitPrice * up.Quantity);
+                lblTotalCost.Text = $"Total Cost: {totalCost}";
+            }
 
         }
 
@@ -37,15 +42,25 @@ namespace ManteHosApp
             ICollection<UsedPart> part = workOrder.UsedParts;
             if (part != null)
             {
-                BindingList<Object> bindingList = new BindingList<Object>();
+                BindingList<UsedPartDisplay> bindingList = new BindingList<UsedPartDisplay>();
                 foreach (UsedPart p in part)
-                    bindingList.Add(new
+                    bindingList.Add(new UsedPartDisplay
                     {
-                        ds_Id = p.Id,
-                        ds_Quantity = p.Quantity,
-                        ds_Needed = p.Needed
+                        Id = p.Id,
+                        Quantity = p.Quantity,
+                        Needed = p.Needed,
+                        UnitCost = p.Part.UnitPrice
                     });
                 UsedPartsBindingSource.DataSource = bindingList;
+
+                
+                float totalCost = workOrder.UsedParts.Sum(up => up.Part.UnitPrice * up.Quantity);
+                lblTotalCost.Text = $"Total Cost: {totalCost}";
+
+                grpUsedParts.Visible = true;
+            } else
+            {
+                grpUsedParts.Visible = false;
             }
         }
 
@@ -53,7 +68,14 @@ namespace ManteHosApp
         {
 
         }
-
-       
+    }
+    //I am creating this class to use instead of the anonymous binding list, so that I can have info from usedpart and part
+    class UsedPartDisplay
+    {
+        public int Id { get; set; }
+        public int Quantity { get; set; }
+        public bool Needed { get; set; }
+        public float UnitCost { get; set; }
+        public float LineTotal => UnitCost * Quantity;
     }
 }
