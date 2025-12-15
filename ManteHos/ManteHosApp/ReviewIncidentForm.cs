@@ -104,6 +104,16 @@ namespace ManteHosApp
           //  rejectionReasonTextBox.Enabled = false;
           
         }
+
+        private void acceptButton_CheckedChanged(object sender, EventArgs e)
+        {
+            if(acceptButton.Checked)
+            {
+                areaComboBox.Enabled = true;
+                priorityComboBox.Enabled = true;
+                rejectionReasonTextBox.Enabled = false;
+            }
+        }
     }
 
 }

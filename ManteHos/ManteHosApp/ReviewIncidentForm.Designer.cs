@@ -90,6 +90,7 @@
             this.acceptButton.TabStop = true;
             this.acceptButton.Text = "Accept";
             this.acceptButton.UseVisualStyleBackColor = true;
+            this.acceptButton.CheckedChanged += new System.EventHandler(this.acceptButton_CheckedChanged);
             // 
             // rejectButton
             // 
