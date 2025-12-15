@@ -37,6 +37,10 @@
             this.areaTextBox = new System.Windows.Forms.TextBox();
             this.priorityComboBox = new System.Windows.Forms.ComboBox();
             this.areaComboBox = new System.Windows.Forms.ComboBox();
+            this.descriptionTextBox = new System.Windows.Forms.TextBox();
+            this.departmentTextBox = new System.Windows.Forms.TextBox();
+            this.dateTextBox = new System.Windows.Forms.TextBox();
+            this.rejectionReasonTextBox = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
             // 
             // incidentsListBox
@@ -46,6 +50,7 @@
             this.incidentsListBox.Name = "incidentsListBox";
             this.incidentsListBox.Size = new System.Drawing.Size(120, 95);
             this.incidentsListBox.TabIndex = 0;
+            this.incidentsListBox.SelectedIndexChanged += new System.EventHandler(this.incidentsListBox_SelectedIndexChanged);
             // 
             // descriptionLabel
             // 
@@ -121,11 +126,44 @@
             this.areaComboBox.Size = new System.Drawing.Size(121, 21);
             this.areaComboBox.TabIndex = 8;
             // 
+            // descriptionTextBox
+            // 
+            this.descriptionTextBox.Location = new System.Drawing.Point(315, 178);
+            this.descriptionTextBox.Name = "descriptionTextBox";
+            this.descriptionTextBox.Size = new System.Drawing.Size(100, 20);
+            this.descriptionTextBox.TabIndex = 9;
+            // 
+            // departmentTextBox
+            // 
+            this.departmentTextBox.Location = new System.Drawing.Point(366, 263);
+            this.departmentTextBox.Name = "departmentTextBox";
+            this.departmentTextBox.Size = new System.Drawing.Size(100, 20);
+            this.departmentTextBox.TabIndex = 10;
+            // 
+            // dateTextBox
+            // 
+            this.dateTextBox.Location = new System.Drawing.Point(301, 221);
+            this.dateTextBox.Name = "dateTextBox";
+            this.dateTextBox.Size = new System.Drawing.Size(100, 20);
+            this.dateTextBox.TabIndex = 11;
+            // 
+            // rejectionReasonTextBox
+            // 
+            this.rejectionReasonTextBox.Location = new System.Drawing.Point(653, 295);
+            this.rejectionReasonTextBox.Name = "rejectionReasonTextBox";
+            this.rejectionReasonTextBox.Size = new System.Drawing.Size(100, 20);
+            this.rejectionReasonTextBox.TabIndex = 12;
+            this.rejectionReasonTextBox.Text = "Rejection Reason:";
+            // 
             // ReviewIncidentForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.rejectionReasonTextBox);
+            this.Controls.Add(this.dateTextBox);
+            this.Controls.Add(this.departmentTextBox);
+            this.Controls.Add(this.descriptionTextBox);
             this.Controls.Add(this.areaComboBox);
             this.Controls.Add(this.priorityComboBox);
             this.Controls.Add(this.areaTextBox);
@@ -154,5 +192,9 @@
         private System.Windows.Forms.TextBox areaTextBox;
         private System.Windows.Forms.ComboBox priorityComboBox;
         private System.Windows.Forms.ComboBox areaComboBox;
+        private System.Windows.Forms.TextBox descriptionTextBox;
+        private System.Windows.Forms.TextBox departmentTextBox;
+        private System.Windows.Forms.TextBox dateTextBox;
+        private System.Windows.Forms.TextBox rejectionReasonTextBox;
     }
 }

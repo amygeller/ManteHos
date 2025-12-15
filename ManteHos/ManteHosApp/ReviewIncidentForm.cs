@@ -75,6 +75,33 @@ namespace ManteHosApp
             }
         }
 
+        private void LoadPriorities()
+        {
+            priorityComboBox.Items.Clear();
+            priorityComboBox.Items.AddRange(Enum.GetNames(typeof(Priority)));
+        }
+
+        private void incidentsListBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            selectedIncident = (Incident)incidentsListBox.SelectedItem; 
+            if(selectedIncident == null)
+            {
+                return;
+            }
+
+            descriptionTextBox.Text = selectedIncident.Description;
+            departmentTextBox.Text = selectedIncident.Department;
+            dateTextBox.Text = selectedIncident.ReportDate.ToString("yyyy-MM-dd");
+
+            //reset UI
+            acceptButton.Checked = false;
+            rejectButton.Checked = false;
+
+            areaComboBox.Enabled = false;
+            priorityComboBox.Enabled = false;
+            rejectionReasonTextBox.Enabled = false;
+          
+        }
     }
 
 }
