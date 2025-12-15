@@ -36,6 +36,7 @@
             this.rejectButton = new System.Windows.Forms.RadioButton();
             this.areaTextBox = new System.Windows.Forms.TextBox();
             this.priorityComboBox = new System.Windows.Forms.ComboBox();
+            this.areaComboBox = new System.Windows.Forms.ComboBox();
             this.SuspendLayout();
             // 
             // incidentsListBox
@@ -112,11 +113,20 @@
             this.priorityComboBox.Size = new System.Drawing.Size(121, 21);
             this.priorityComboBox.TabIndex = 7;
             // 
+            // areaComboBox
+            // 
+            this.areaComboBox.FormattingEnabled = true;
+            this.areaComboBox.Location = new System.Drawing.Point(230, 81);
+            this.areaComboBox.Name = "areaComboBox";
+            this.areaComboBox.Size = new System.Drawing.Size(121, 21);
+            this.areaComboBox.TabIndex = 8;
+            // 
             // ReviewIncidentForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.areaComboBox);
             this.Controls.Add(this.priorityComboBox);
             this.Controls.Add(this.areaTextBox);
             this.Controls.Add(this.rejectButton);
@@ -143,5 +153,6 @@
         private System.Windows.Forms.RadioButton rejectButton;
         private System.Windows.Forms.TextBox areaTextBox;
         private System.Windows.Forms.ComboBox priorityComboBox;
+        private System.Windows.Forms.ComboBox areaComboBox;
     }
 }

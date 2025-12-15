@@ -47,12 +47,14 @@ namespace ManteHosApp
             try
             {
                 incidentsListBox.Items.Clear();
-                var incidents = service.GetIncidentsPendingReview();
+                IEnumerable<Incident> incidents = service.GetIncidentsPendingReview();
 
-                foreach (var i in incidents)
+                foreach (Incident incident in incidents)
                 {
-                    incidentsListBox.DisplayMember = "Description";
+                    incidentsListBox.Items.Add(incident);
                 }
+
+                incidentsListBox.DisplayMember = "Description";
 
             }
             catch (ServiceException ex)
@@ -60,6 +62,19 @@ namespace ManteHosApp
                 MessageBox.Show(ex.Message, "Error");
             }
         }
+
+        private void LoadAreas()
+        {
+            IEnumerable<Incident> incidents = service.GetIncidentsPendingReview();
+
+            IEnumerable<string> areaNames = incidents.Where(i => i.Area != null).Select(i => i.Area.Name).Distinct();
+
+            foreach(string name in areaNames)
+            {
+                areaComboBox.Items.Add(name);
+            }
+        }
+
     }
 
 }
