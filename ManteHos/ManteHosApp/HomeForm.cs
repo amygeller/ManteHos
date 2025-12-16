@@ -19,10 +19,12 @@ namespace ManteHosApp
         ReportIncidentForm reportIncidentForm;
         ReviewIncidentForm reviewIncidentForm;
         ManteHosApp manteHosApp;
-        public HomeForm(IManteHosService service) : base(service)
+        public HomeForm(IManteHosService service, ManteHosApp manteHosApp) : base(service)
         {
             InitializeComponent();
             this.service = service;
+
+            this.manteHosApp = manteHosApp;
 
             welcomeLabel.Text = $"Welcome, {service.GetLoggedName()}";
             ApplyRolePemission();
@@ -82,9 +84,8 @@ namespace ManteHosApp
         private void button1_Click(object sender, EventArgs e) //Logout Button
         {
             service.Logout();
-            manteHosApp = new ManteHosApp(service);
+            this.Close();
             manteHosApp.Show();
-            this.Hide();
         }
 
         private void btnReportIncident_Click(object sender, EventArgs e)

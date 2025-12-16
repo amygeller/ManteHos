@@ -6,9 +6,13 @@ namespace ManteHosApp
 {
     public partial class LoginForm : ManteHosFormBase
     {
-        public LoginForm(IManteHosService service) : base(service)
+        ManteHosApp manteHosApp;
+        public LoginForm(IManteHosService service, ManteHosApp manteHosApp) : base(service)
         {
             InitializeComponent();
+            this.service = service;
+
+            this.manteHosApp = manteHosApp;
         }
 
         public LoginForm() : base()
@@ -32,9 +36,10 @@ namespace ManteHosApp
                 service.Login(loginName, password);
 
                 // Login successful - open HomeForm
-                HomeForm home = new HomeForm(service);
+                HomeForm home = new HomeForm(service, manteHosApp);
                 home.Show();
                 this.Close();
+                manteHosApp.Hide();
             }
             catch (ServiceException ex)
             {
