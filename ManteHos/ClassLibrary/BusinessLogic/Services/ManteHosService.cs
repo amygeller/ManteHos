@@ -401,13 +401,15 @@ namespace ManteHos.Services
             Master master = (Master)Logged;
             if (master.Area == null) throw new ServiceException("Master must be assigned to an area");
 
-            // Get incidents for the master's area that are not closed (not Completed and not Rejected)
-            // This includes Created, Accepted, InProgress, and Pending statuses
+            // Get incidents for the master's area that are not closed (not Completed, not Rejected, not Created)
+            // If there is an incidence the Head decides if the incident is Accepted or Rejected, so for the Created status the Head is responsible
+            // This includes Accepted, InProgress, and Pending statuses
             var incidents = dal.GetWhere<Incident>(inc =>
                 inc.Area != null &&
                 inc.Area.Id == master.Area.Id &&
                 inc.Status != Status.Completed &&
-                inc.Status != Status.Rejected);
+                inc.Status != Status.Rejected &&
+                inc.Status != Status.Created);
 
             return incidents;
         }
