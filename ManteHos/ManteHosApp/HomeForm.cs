@@ -62,6 +62,7 @@ namespace ManteHosApp
                     break;
 
                 case "Head":
+                    btnCloseWorkOrder.Enabled=false;
                     btnAssignWorkOrder.Enabled = false;
                     break;
             }

@@ -49,5 +49,10 @@ namespace ManteHosApp
             LoginForm loginForm = new LoginForm(service, this);
             loginForm.Show();
         }
+
+        private void btnExitApp_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
     }
 }
