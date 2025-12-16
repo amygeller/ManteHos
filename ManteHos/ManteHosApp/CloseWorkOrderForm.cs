@@ -49,7 +49,7 @@ namespace ManteHosApp
                 {
                     ds_Id = w.Id,
                     ds_StartDate = w.StartDate,
-                    ds_Incident = w.Incident
+                    ds_Incident = w.Incident.Description
                 });
             CloseWOBindingSource.DataSource = bindingList;
             CloseButton.UseColumnTextForButtonValue = true; //not sure if i need this?
@@ -62,10 +62,12 @@ namespace ManteHosApp
 
             if (dataGridView1.Columns[e.ColumnIndex].Name == "CloseButton")
             {
-                var wo = dataGridView1.Rows[e.RowIndex].DataBoundItem as WorkOrder;
-                if(wo == null) { return; }
+                var row = dataGridView1.Rows[e.RowIndex].DataBoundItem;
+                if(row == null) { return; }
 
-                WorkOrder fullWO = service.GetWorkOrder(wo.Id);
+                int woID = (int)row.GetType().GetProperty("ds_Id").GetValue(row);
+
+                WorkOrder fullWO = service.GetWorkOrder(woID);
                 //then open CloseWorkOrderInfoForm
                 var detailsForm = new CloseWorkOrderInfoForm(service, fullWO);
                 if (detailsForm.ShowDialog() == DialogResult.OK)

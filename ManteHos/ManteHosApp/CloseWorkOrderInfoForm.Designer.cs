@@ -102,7 +102,7 @@
             // 
             this.grpUsedParts.Controls.Add(this.lblTotalCost);
             this.grpUsedParts.Controls.Add(this.UsedPartsDataGrid);
-            this.grpUsedParts.Location = new System.Drawing.Point(50, 194);
+            this.grpUsedParts.Location = new System.Drawing.Point(50, 204);
             this.grpUsedParts.Name = "grpUsedParts";
             this.grpUsedParts.Size = new System.Drawing.Size(687, 203);
             this.grpUsedParts.TabIndex = 1;
@@ -209,7 +209,7 @@
             // 
             // btnClose
             // 
-            this.btnClose.Location = new System.Drawing.Point(654, 403);
+            this.btnClose.Location = new System.Drawing.Point(654, 425);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(100, 35);
             this.btnClose.TabIndex = 12;
@@ -219,7 +219,7 @@
             // 
             // btnBack
             // 
-            this.btnBack.Location = new System.Drawing.Point(22, 403);
+            this.btnBack.Location = new System.Drawing.Point(22, 425);
             this.btnBack.Name = "btnBack";
             this.btnBack.Size = new System.Drawing.Size(142, 35);
             this.btnBack.TabIndex = 13;
@@ -231,7 +231,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(821, 485);
             this.Controls.Add(this.btnBack);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.dtpEndDate);
