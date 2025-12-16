@@ -31,6 +31,8 @@ namespace ManteHos.Services
         //returns incidents that are created and waiting for a Head to review them, current user must be a Head
         IEnumerable<Incident> GetIncidentsPendingReview();
 
+        IEnumerable<Area> GetAllAreas();
+
         //accepts incident by assigning area and priority and then marks it as accepted
         //id of incident to accept, name of area to assign, priority to assign
         void AcceptIncident(int incidentId, string areaName, Priority priority);

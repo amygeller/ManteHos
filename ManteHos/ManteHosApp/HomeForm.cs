@@ -49,15 +49,18 @@ namespace ManteHosApp
                     break;
 
                 case "Employee":
-                    btnCreateWorkOrder.Enabled = false;
                     btnReviewIncident.Enabled = false;
                     btnCloseWorkOrder.Enabled = false;
                     btnAssignWorkOrder.Enabled = false;
                     break;
 
                 case "Operator":
-                    btnCreateWorkOrder.Enabled = false;
-                    btnAssignWorkOrder.Enabled=false;
+                    btnReviewIncident.Enabled = false;
+                    btnAssignWorkOrder.Enabled = false;
+                    break;
+
+                case "Head":
+                    btnAssignWorkOrder.Enabled = false;
                     break;
             }
         }

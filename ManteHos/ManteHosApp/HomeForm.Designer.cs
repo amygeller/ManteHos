@@ -30,7 +30,6 @@
         {
             this.welcomeLabel = new System.Windows.Forms.Label();
             this.btnReportIncident = new System.Windows.Forms.Button();
-            this.btnCreateWorkOrder = new System.Windows.Forms.Button();
             this.btnReviewIncident = new System.Windows.Forms.Button();
             this.btnCloseWorkOrder = new System.Windows.Forms.Button();
             this.btnAssignWorkOrder = new System.Windows.Forms.Button();
@@ -51,28 +50,19 @@
             // 
             // btnReportIncident
             // 
-            this.btnReportIncident.Location = new System.Drawing.Point(63, 161);
+            this.btnReportIncident.Location = new System.Drawing.Point(192, 120);
             this.btnReportIncident.Name = "btnReportIncident";
-            this.btnReportIncident.Size = new System.Drawing.Size(130, 50);
+            this.btnReportIncident.Size = new System.Drawing.Size(156, 80);
             this.btnReportIncident.TabIndex = 1;
             this.btnReportIncident.Text = "report an incident";
             this.btnReportIncident.UseVisualStyleBackColor = true;
             this.btnReportIncident.Click += new System.EventHandler(this.btnReportIncident_Click);
             // 
-            // btnCreateWorkOrder
-            // 
-            this.btnCreateWorkOrder.Location = new System.Drawing.Point(63, 271);
-            this.btnCreateWorkOrder.Name = "btnCreateWorkOrder";
-            this.btnCreateWorkOrder.Size = new System.Drawing.Size(118, 55);
-            this.btnCreateWorkOrder.TabIndex = 2;
-            this.btnCreateWorkOrder.Text = "create work order";
-            this.btnCreateWorkOrder.UseVisualStyleBackColor = true;
-            // 
             // btnReviewIncident
             // 
-            this.btnReviewIncident.Location = new System.Drawing.Point(330, 161);
+            this.btnReviewIncident.Location = new System.Drawing.Point(192, 253);
             this.btnReviewIncident.Name = "btnReviewIncident";
-            this.btnReviewIncident.Size = new System.Drawing.Size(113, 50);
+            this.btnReviewIncident.Size = new System.Drawing.Size(156, 81);
             this.btnReviewIncident.TabIndex = 3;
             this.btnReviewIncident.Text = "review incidents";
             this.btnReviewIncident.UseVisualStyleBackColor = true;
@@ -80,9 +70,9 @@
             // 
             // btnCloseWorkOrder
             // 
-            this.btnCloseWorkOrder.Location = new System.Drawing.Point(330, 271);
+            this.btnCloseWorkOrder.Location = new System.Drawing.Point(448, 253);
             this.btnCloseWorkOrder.Name = "btnCloseWorkOrder";
-            this.btnCloseWorkOrder.Size = new System.Drawing.Size(126, 56);
+            this.btnCloseWorkOrder.Size = new System.Drawing.Size(160, 81);
             this.btnCloseWorkOrder.TabIndex = 4;
             this.btnCloseWorkOrder.Text = "close work order";
             this.btnCloseWorkOrder.UseVisualStyleBackColor = true;
@@ -90,9 +80,9 @@
             // 
             // btnAssignWorkOrder
             // 
-            this.btnAssignWorkOrder.Location = new System.Drawing.Point(551, 161);
+            this.btnAssignWorkOrder.Location = new System.Drawing.Point(448, 120);
             this.btnAssignWorkOrder.Name = "btnAssignWorkOrder";
-            this.btnAssignWorkOrder.Size = new System.Drawing.Size(114, 50);
+            this.btnAssignWorkOrder.Size = new System.Drawing.Size(160, 80);
             this.btnAssignWorkOrder.TabIndex = 5;
             this.btnAssignWorkOrder.Text = "assign work order";
             this.btnAssignWorkOrder.UseVisualStyleBackColor = true;
@@ -101,9 +91,9 @@
             // btnLogout
             // 
             this.btnLogout.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnLogout.Location = new System.Drawing.Point(608, 368);
+            this.btnLogout.Location = new System.Drawing.Point(622, 374);
             this.btnLogout.Name = "btnLogout";
-            this.btnLogout.Size = new System.Drawing.Size(136, 68);
+            this.btnLogout.Size = new System.Drawing.Size(122, 62);
             this.btnLogout.TabIndex = 6;
             this.btnLogout.Text = "Logout";
             this.btnLogout.UseVisualStyleBackColor = true;
@@ -118,7 +108,6 @@
             this.Controls.Add(this.btnAssignWorkOrder);
             this.Controls.Add(this.btnCloseWorkOrder);
             this.Controls.Add(this.btnReviewIncident);
-            this.Controls.Add(this.btnCreateWorkOrder);
             this.Controls.Add(this.btnReportIncident);
             this.Controls.Add(this.welcomeLabel);
             this.Name = "HomeForm";
@@ -133,7 +122,6 @@
 
         private System.Windows.Forms.Label welcomeLabel;
         private System.Windows.Forms.Button btnReportIncident;
-        private System.Windows.Forms.Button btnCreateWorkOrder;
         private System.Windows.Forms.Button btnReviewIncident;
         private System.Windows.Forms.Button btnCloseWorkOrder;
         private System.Windows.Forms.Button btnAssignWorkOrder;

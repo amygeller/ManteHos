@@ -34,14 +34,26 @@ namespace ManteHosApp
             rejectionReasonLabel.Visible = false;
             rejectionReasonTextBox.Visible = false;
 
-            //LoadPendingIncidents();
+            LoadPendingIncidents();
             LoadAreas();
             LoadPriorities();
         }
 
+        private void LoadPendingIncidents()
+        {
+            incidentsListBox.Items.Clear();
+            incidentsListBox.Visible = true;
+
+            var incidents = service.GetIncidentsPendingReview();
+            foreach (var i in incidents)
+                incidentsListBox.Items.Add(i);
+
+            incidentsListBox.DisplayMember = "Id";
+        }
+
         private void LoadAreas()
         {
-            areaComboBox.Items.Clear();
+            /*areaComboBox.Items.Clear();
             IEnumerable<Incident> incidents = service.GetIncidentsPendingReview();
 
             IEnumerable<string> areaNames = incidents.Where(i => i.Area != null).Select(i => i.Area.Name).Distinct();
@@ -49,6 +61,12 @@ namespace ManteHosApp
             {
                 areaComboBox.Items.Add(name);
             }
+            */
+            areaComboBox.Items.Clear();
+
+            var areas = service.GetAllAreas();
+            foreach (var area in areas)
+                areaComboBox.Items.Add(area.Name);
         }
 
         private void LoadPriorities()

@@ -66,6 +66,8 @@ namespace ManteHos.Services
             AddPerson(empleado1);
             Employee empleado2 = new Employee("Pepe García", "e2", PasswordHelper.Hash("e2"));
             AddPerson(empleado2);
+            Employee e1 = new Employee("Lionel Messi", "messi", PasswordHelper.Hash("miami123"));
+            AddPerson(e1);
 
             Area a1 = new Area("Mecánica", tfmotu);
             AddArea(a1);
@@ -74,6 +76,20 @@ namespace ManteHos.Services
             Area a3 = new Area("Pintura", master3);
             AddArea(a3);
 
+
+            //Incidents + WorkOrders
+            Incident i1 = new Incident("Cardiology", "broken table", DateTime.Now, e1);
+            dal.Insert<Incident>(i1);
+            dal.Commit();
+
+            Incident i2 = new Incident("Neurology", "issues with MRI", DateTime.Now, e1);
+            dal.Insert<Incident>(i2);
+            dal.Commit();
+
+            WorkOrder o1 = new WorkOrder(DateTime.Now, i1);
+            dal.Insert<WorkOrder>(o1);
+            dal.Commit();
+
             Part p1 = new Part("Esc50", 5, "Placa de escayola para techo", 1, "Placa de 50x30cms", 5);
             AddPart(p1);
             Part p2 = new Part("TM8", 3000, "Tornillo métrica 8", 100, "Tornillo", 0.01F);
@@ -81,12 +97,24 @@ namespace ManteHos.Services
             Part p3 = new Part("ClimaEst", 4, "Cristal Climalit de ventana estándar", 0, "Cristal 75x100cms", 200);
             AddPart(p3);
 
+            Part p4 = new Part("1234abcd", 1, "Light bulb", 1, "pieces", 8);
+            dal.Insert<Part>(p4);
+            dal.Commit();
+
+            Part p5 = new Part("345", 5, "Ceiling tiles", 4, "pieces", 20);
+            dal.Insert<Part>(p5);
+            dal.Commit();
+
+            UsedPart up1 = new UsedPart(2, p2);
+            dal.Insert<UsedPart>(up1);
+            dal.Commit();
+
             //need to make this populated
 
             //WorkOrder w1 = new WorkOrder(new DateTime(2025, 11, 5), new Incident());
             //w1.AddOperator(op1);
             //dal.Insert<WorkOrder>(w1);
-            
+
 
             Commit();
 
@@ -299,6 +327,11 @@ namespace ManteHos.Services
 
             //incidents waiting for review are in created status 
             return dal.GetWhere<Incident>(i => i.Status == Status.Created);
+        }
+
+        public IEnumerable<Area> GetAllAreas()
+        {
+            return dal.GetAll<Area>();
         }
 
         public void AcceptIncident(int incidentId, string areaName, Priority priority)
