@@ -94,7 +94,7 @@ namespace ManteHosApp
                 this.DialogResult = DialogResult.OK;
                 this.Close();
             }
-            catch (ServiceException ex) {
+            catch (ServiceException ex)
             {
                     MessageBox.Show(ex.Message, "Close Work Order Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
