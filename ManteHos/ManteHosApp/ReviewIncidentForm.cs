@@ -167,6 +167,7 @@ namespace ManteHosApp
                 // LoadPendingIncidents();
                 ClearUI();
                 incidentsListBox.Visible = false;
+                this.Close();
               
 
    
