@@ -28,12 +28,12 @@ namespace ManteHosApp
 
             //loading all of the workOrder attributes
 
-            if (workOrder.UsedParts != null)
-            {
-                grpUsedParts.Visible = true;
-                float totalCost = workOrder.UsedParts.Sum(up => up.Part.UnitPrice * up.Quantity);
-                lblTotalCost.Text = $"Total Cost: {totalCost}";
-            }
+            //if (workOrder.UsedParts != null)
+            //{
+               // grpUsedParts.Visible = true;
+               // float totalCost = workOrder.UsedParts.Sum(up => up.Part.UnitPrice * up.Quantity);
+                //lblTotalCost.Text = $"Total Cost: {totalCost}";
+           // }
 
         }
 
@@ -86,7 +86,18 @@ namespace ManteHosApp
         {
             string description = txtDescription.Text;
             DateTime end = dtpEndDate.Value;
-            this.workOrder.Close(end, description);
+            try
+            {
+                this.workOrder.Close(end, description);
+                service.Commit();
+                MessageBox.Show("Work Order Closed Sucessfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.DialogResult = DialogResult.OK;
+                this.Close();
+            }
+            catch (ServiceException ex) {
+            {
+                    MessageBox.Show(ex.Message, "Close Work Order Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
     }
     //I am creating this class to use instead of the anonymous binding list, so that I can have info from usedpart and part
