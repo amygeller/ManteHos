@@ -99,6 +99,11 @@ namespace ManteHosApp
                     MessageBox.Show(ex.Message, "Close Work Order Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            this.Close(); 
+        }
     }
     //I am creating this class to use instead of the anonymous binding list, so that I can have info from usedpart and part
     class UsedPartDisplay

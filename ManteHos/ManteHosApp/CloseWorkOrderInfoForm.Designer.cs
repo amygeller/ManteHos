@@ -48,6 +48,7 @@
             this.lblEndDate = new System.Windows.Forms.Label();
             this.dtpEndDate = new System.Windows.Forms.DateTimePicker();
             this.btnClose = new System.Windows.Forms.Button();
+            this.btnBack = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.UsedPartsBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.UsedPartsDataGrid)).BeginInit();
             this.grpUsedParts.SuspendLayout();
@@ -208,19 +209,30 @@
             // 
             // btnClose
             // 
-            this.btnClose.Location = new System.Drawing.Point(643, 403);
+            this.btnClose.Location = new System.Drawing.Point(654, 403);
             this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(75, 23);
+            this.btnClose.Size = new System.Drawing.Size(100, 35);
             this.btnClose.TabIndex = 12;
             this.btnClose.Text = "Close Work Order";
             this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
+            // 
+            // btnBack
+            // 
+            this.btnBack.Location = new System.Drawing.Point(22, 403);
+            this.btnBack.Name = "btnBack";
+            this.btnBack.Size = new System.Drawing.Size(142, 35);
+            this.btnBack.TabIndex = 13;
+            this.btnBack.Text = "Back to All Work Orders";
+            this.btnBack.UseVisualStyleBackColor = true;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
             // CloseWorkOrderInfoForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.btnBack);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.dtpEndDate);
             this.Controls.Add(this.lblEndDate);
@@ -266,5 +278,6 @@
         private System.Windows.Forms.Label lblEndDate;
         private System.Windows.Forms.DateTimePicker dtpEndDate;
         private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.Button btnBack;
     }
 }

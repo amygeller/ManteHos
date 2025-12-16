@@ -36,6 +36,7 @@
             this.Incident = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.CloseButton = new System.Windows.Forms.DataGridViewButtonColumn();
             this.label1 = new System.Windows.Forms.Label();
+            this.btnHome = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.CloseWOBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
@@ -45,6 +46,7 @@
             this.dataGridView1.AllowUserToAddRows = false;
             this.dataGridView1.AllowUserToDeleteRows = false;
             this.dataGridView1.AutoGenerateColumns = false;
+            this.dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.Id,
@@ -65,7 +67,6 @@
             this.Id.HeaderText = "Id";
             this.Id.Name = "Id";
             this.Id.ReadOnly = true;
-            this.Id.Width = 150;
             // 
             // StartDate
             // 
@@ -73,7 +74,6 @@
             this.StartDate.HeaderText = "Start Date";
             this.StartDate.Name = "StartDate";
             this.StartDate.ReadOnly = true;
-            this.StartDate.Width = 150;
             // 
             // Incident
             // 
@@ -81,7 +81,6 @@
             this.Incident.HeaderText = "Incident";
             this.Incident.Name = "Incident";
             this.Incident.ReadOnly = true;
-            this.Incident.Width = 150;
             // 
             // CloseButton
             // 
@@ -89,7 +88,6 @@
             this.CloseButton.Name = "CloseButton";
             this.CloseButton.ReadOnly = true;
             this.CloseButton.Text = "Close";
-            this.CloseButton.Width = 150;
             // 
             // label1
             // 
@@ -102,11 +100,22 @@
             this.label1.Text = "Select a work order to close:";
             this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
+            // btnHome
+            // 
+            this.btnHome.Location = new System.Drawing.Point(679, 27);
+            this.btnHome.Name = "btnHome";
+            this.btnHome.Size = new System.Drawing.Size(86, 23);
+            this.btnHome.TabIndex = 2;
+            this.btnHome.Text = "Return Home";
+            this.btnHome.UseVisualStyleBackColor = true;
+            this.btnHome.Click += new System.EventHandler(this.btnHome_Click);
+            // 
             // CloseWorkOrderForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.btnHome);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.dataGridView1);
             this.Name = "CloseWorkOrderForm";
@@ -128,5 +137,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn StartDate;
         private System.Windows.Forms.DataGridViewTextBoxColumn Incident;
         private System.Windows.Forms.DataGridViewButtonColumn CloseButton;
+        private System.Windows.Forms.Button btnHome;
     }
 }
