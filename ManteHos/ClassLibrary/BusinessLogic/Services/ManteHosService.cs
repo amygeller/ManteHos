@@ -168,13 +168,13 @@ namespace ManteHos.Services
             if (string.IsNullOrWhiteSpace(userID)) throw new ServiceException("Username cannot be empty.");
             if (string.IsNullOrWhiteSpace(password)) throw new ServiceException("Password cannot be empty.");
 
-            Employee employee = dal.GetById<Employee>(userID);
+            Employee employee = dal.GetById<Employee>(userID); 
             //Get Employee with the entered userName (ID) from DB. If userName does not exist, GetById will return null
 
-            if (employee == null) throw new ServiceException("User name does not exist!");
+            if (employee == null) throw new ServiceException("User name does not exist!"); 
             //Check if the userName exists
 
-            if (!VerifyPassword(password, employee.Password)) throw new ServiceException("Password invalid");
+            if(!VerifyPassword(password, employee.Password)) throw new ServiceException("Password invalid");
             //Compares the entered password with employee.Password from DB (hashed)
 
             //If all of this ^^ succeed/ is not true:
@@ -185,7 +185,7 @@ namespace ManteHos.Services
 
         }
 
-        private bool VerifyPassword(string enteredPassword, string storedHash_password)
+        private bool VerifyPassword (string enteredPassword, string storedHash_password)
         {
             var enteredHash = PasswordHelper.Hash(enteredPassword);
             //Compare the hash values and return a boolean
@@ -226,7 +226,7 @@ namespace ManteHos.Services
 
             return head;
         }
-
+        
         //method to access logged employee because logged is private in service
         public Employee GetLoggedEmployee()
         {
@@ -234,7 +234,7 @@ namespace ManteHos.Services
                 throw new ServiceException("No employee is currently logged in");
 
             return Logged;
-
+            
         }
 
         public void ReportIncident(string department, string description, Employee reporter)
@@ -304,20 +304,20 @@ namespace ManteHos.Services
         public WorkOrder GetWorkOrder(int woID)
         {
             WorkOrder wo = dal.GetById<WorkOrder>(woID);
-            if (wo == null)
+            if(wo == null)
             {
                 throw new ServiceException("Work order not found");
             }
-            if (wo.EndDate != null)
+            if(wo.EndDate != null)
             {
                 throw new ServiceException("Work order is already closed");
             }
-            if (!wo.Operators.Any<Operator>(operato => operato.Id == Logged.Id))
+            if(!wo.Operators.Any<Operator>(operato => operato.Id == Logged.Id))
             {
                 throw new ServiceException("You are not an operator on this work oder");
             }
             return wo;
-
+             
         }
 
         public IEnumerable<Incident> GetIncidentsPendingReview()
@@ -434,9 +434,9 @@ namespace ManteHos.Services
 
             WorkOrder workOrder = incident.WorkOrder;
 
-            // Get all operators that can be assigned (all operators except those already assigned to the work order)
             var allOperators = dal.GetAll<Operator>().ToList();
             var assignedOperators = workOrder?.Operators?.ToList() ?? new List<Operator>();
+            // Get all operators that can be assigned (all operators except those already assigned to the work order)
             var availableOperators = allOperators.Where(op => !assignedOperators.Contains(op)).ToList();
 
             return new AssignWorkOrder_Info
