@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ReviewIncidentForm));
             this.incidentsListBox = new System.Windows.Forms.ListBox();
             this.descriptionLabel = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
@@ -47,6 +46,7 @@
             this.priorityLevelLabel = new System.Windows.Forms.Label();
             this.cancelButton = new System.Windows.Forms.Button();
             this.rejectionReasonLabel = new System.Windows.Forms.Label();
+            this.incidentIdLabel = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // incidentsListBox
@@ -224,14 +224,24 @@
             this.rejectionReasonLabel.TabIndex = 18;
             this.rejectionReasonLabel.Text = "Reason:";
             // 
+            // incidentIdLabel
+            // 
+            this.incidentIdLabel.AutoSize = true;
+            this.incidentIdLabel.BackColor = System.Drawing.Color.Transparent;
+            this.incidentIdLabel.Location = new System.Drawing.Point(495, 122);
+            this.incidentIdLabel.Name = "incidentIdLabel";
+            this.incidentIdLabel.Size = new System.Drawing.Size(110, 13);
+            this.incidentIdLabel.TabIndex = 19;
+            this.incidentIdLabel.Text = "Select an Incident ID:";
+            // 
             // ReviewIncidentForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.Snow;
-            this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
-            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.incidentIdLabel);
             this.Controls.Add(this.rejectionReasonLabel);
             this.Controls.Add(this.cancelButton);
             this.Controls.Add(this.priorityLevelLabel);
@@ -278,5 +288,6 @@
         private System.Windows.Forms.Label priorityLevelLabel;
         private System.Windows.Forms.Button cancelButton;
         private System.Windows.Forms.Label rejectionReasonLabel;
+        private System.Windows.Forms.Label incidentIdLabel;
     }
 }
