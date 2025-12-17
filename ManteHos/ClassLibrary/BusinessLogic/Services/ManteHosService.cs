@@ -403,6 +403,7 @@ namespace ManteHos.Services
 
             // Get incidents for the master's area that are not closed (not Completed, not Rejected, not Created)
             // If there is an incidence the Head decides if the incident is Accepted or Rejected, so for the Created status the Head is responsible
+            // Included InProgess and Accepted so the Master can add or remove operators during a running work order (one operator got sick etc.)
             // This includes Accepted, InProgress, and Pending statuses
             var incidents = dal.GetWhere<Incident>(inc =>
                 inc.Area != null &&
