@@ -46,9 +46,9 @@
             this.assignedOperatorsListBox = new System.Windows.Forms.ListBox();
             this.availableOperatorsGroupBox = new System.Windows.Forms.GroupBox();
             this.availableOperatorsListBox = new System.Windows.Forms.ListBox();
-            this.backButton = new System.Windows.Forms.Button();
+            this.cancelButton = new System.Windows.Forms.Button();
+            this.saveButton = new System.Windows.Forms.Button();
             this.createWorkOrderButton = new System.Windows.Forms.Button();
-            this.completeWorkOrderButton = new System.Windows.Forms.Button();
             this.incidentGroupBox.SuspendLayout();
             this.workOrderGroupBox.SuspendLayout();
             this.assignedOperatorsGroupBox.SuspendLayout();
@@ -237,15 +237,25 @@
             this.availableOperatorsListBox.TabIndex = 0;
             this.availableOperatorsListBox.DoubleClick += new System.EventHandler(this.AvailableOperatorsListBox_DoubleClick);
             // 
-            // backButton
+            // cancelButton
             // 
-            this.backButton.Location = new System.Drawing.Point(697, 500);
-            this.backButton.Name = "backButton";
-            this.backButton.Size = new System.Drawing.Size(75, 23);
-            this.backButton.TabIndex = 4;
-            this.backButton.Text = "Back";
-            this.backButton.UseVisualStyleBackColor = true;
-            this.backButton.Click += new System.EventHandler(this.BackButton_Click);
+            this.cancelButton.Location = new System.Drawing.Point(697, 500);
+            this.cancelButton.Name = "cancelButton";
+            this.cancelButton.Size = new System.Drawing.Size(75, 23);
+            this.cancelButton.TabIndex = 4;
+            this.cancelButton.Text = "Cancel";
+            this.cancelButton.UseVisualStyleBackColor = true;
+            this.cancelButton.Click += new System.EventHandler(this.CancelButton_Click);
+            // 
+            // saveButton
+            // 
+            this.saveButton.Location = new System.Drawing.Point(616, 500);
+            this.saveButton.Name = "saveButton";
+            this.saveButton.Size = new System.Drawing.Size(75, 23);
+            this.saveButton.TabIndex = 6;
+            this.saveButton.Text = "Save";
+            this.saveButton.UseVisualStyleBackColor = true;
+            this.saveButton.Click += new System.EventHandler(this.SaveButton_Click);
             // 
             // createWorkOrderButton
             // 
@@ -258,25 +268,14 @@
             this.createWorkOrderButton.Visible = false;
             this.createWorkOrderButton.Click += new System.EventHandler(this.CreateWorkOrderButton_Click);
             // 
-            // completeWorkOrderButton
-            // 
-            this.completeWorkOrderButton.Location = new System.Drawing.Point(550, 500);
-            this.completeWorkOrderButton.Name = "completeWorkOrderButton";
-            this.completeWorkOrderButton.Size = new System.Drawing.Size(130, 23);
-            this.completeWorkOrderButton.TabIndex = 6;
-            this.completeWorkOrderButton.Text = "Complete Work Order";
-            this.completeWorkOrderButton.UseVisualStyleBackColor = true;
-            this.completeWorkOrderButton.Visible = false;
-            this.completeWorkOrderButton.Click += new System.EventHandler(this.CompleteWorkOrderButton_Click);
-            // 
             // AssignWorkOrderDetailForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(784, 535);
-            this.Controls.Add(this.completeWorkOrderButton);
             this.Controls.Add(this.createWorkOrderButton);
-            this.Controls.Add(this.backButton);
+            this.Controls.Add(this.saveButton);
+            this.Controls.Add(this.cancelButton);
             this.Controls.Add(this.availableOperatorsGroupBox);
             this.Controls.Add(this.assignedOperatorsGroupBox);
             this.Controls.Add(this.workOrderGroupBox);
@@ -314,8 +313,8 @@
         private System.Windows.Forms.ListBox assignedOperatorsListBox;
         private System.Windows.Forms.GroupBox availableOperatorsGroupBox;
         private System.Windows.Forms.ListBox availableOperatorsListBox;
-        private System.Windows.Forms.Button backButton;
+        private System.Windows.Forms.Button cancelButton;
+        private System.Windows.Forms.Button saveButton;
         private System.Windows.Forms.Button createWorkOrderButton;
-        private System.Windows.Forms.Button completeWorkOrderButton;
     }
 }

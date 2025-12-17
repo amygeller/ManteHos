@@ -18,6 +18,11 @@ namespace ManteHosApp
         private List<Operator> assignedOperators;
         private List<Operator> availableOperators;
 
+        // Track pending changes (not yet saved to database)
+        private List<Operator> pendingAdditions;
+        private List<Operator> pendingRemovals;
+        private bool pendingCreateWorkOrder;
+
         public AssignWorkOrderDetailForm(IManteHosService service, int incidentId) : base(service)
         {
             InitializeComponent();
@@ -25,6 +30,9 @@ namespace ManteHosApp
             this.incidentId = incidentId;
             this.assignedOperators = new List<Operator>();
             this.availableOperators = new List<Operator>();
+            this.pendingAdditions = new List<Operator>();
+            this.pendingRemovals = new List<Operator>();
+            this.pendingCreateWorkOrder = false;
         }
 
         public AssignWorkOrderDetailForm() : base()
@@ -32,6 +40,9 @@ namespace ManteHosApp
             InitializeComponent();
             this.assignedOperators = new List<Operator>();
             this.availableOperators = new List<Operator>();
+            this.pendingAdditions = new List<Operator>();
+            this.pendingRemovals = new List<Operator>();
+            this.pendingCreateWorkOrder = false;
         }
 
         private void AssignWorkOrderDetailForm_Load(object sender, EventArgs e)
@@ -72,33 +83,34 @@ namespace ManteHosApp
                     repairReportTextBox.Text = workOrder.RepairReport ?? "";
                     workOrderGroupBox.Visible = true;
                     createWorkOrderButton.Visible = false;
-                    // Show Complete button only if work order is not completed
-                    completeWorkOrderButton.Visible = !workOrder.EndDate.HasValue;
                 }
                 else
                 {
                     workOrderGroupBox.Visible = false;
                     createWorkOrderButton.Visible = true;
-                    completeWorkOrderButton.Visible = false;
                 }
 
-                // Display Assigned Operators
-                assignedOperatorsListBox.Items.Clear();
+                // Reset pending changes when loading fresh data
+                pendingAdditions.Clear();
+                pendingRemovals.Clear();
+                pendingCreateWorkOrder = false;
+
+                // Load Assigned Operators
                 assignedOperators.Clear();
                 foreach (var op in info.AssignedOperators)
                 {
                     assignedOperators.Add(op);
-                    assignedOperatorsListBox.Items.Add($"{op.FullName} (ID: {op.Id}) - Shift: {op.Shift}");
                 }
 
-                // Display Available Operators
-                availableOperatorsListBox.Items.Clear();
+                // Load Available Operators
                 availableOperators.Clear();
                 foreach (var op in info.AvailableOperators)
                 {
                     availableOperators.Add(op);
-                    availableOperatorsListBox.Items.Add($"{op.FullName} (ID: {op.Id}) - Shift: {op.Shift}");
                 }
+
+                // Refresh the UI
+                RefreshOperatorListBoxes();
             }
             catch (ServiceException ex)
             {
@@ -110,12 +122,12 @@ namespace ManteHosApp
             }
         }
 
-        private void BackButton_Click(object sender, EventArgs e)
+        private void CancelButton_Click(object sender, EventArgs e)
         {
             this.Close();
         }
 
-        private void CreateWorkOrderButton_Click(object sender, EventArgs e)
+        private void SaveButton_Click(object sender, EventArgs e)
         {
             try
             {
@@ -125,15 +137,36 @@ namespace ManteHosApp
                     return;
                 }
 
-                service.AssignWorkOrder_Step4_CreateWorkOrder(incidentId);
+                // Create work order if pending
+                if (pendingCreateWorkOrder)
+                {
+                    service.AssignWorkOrder_Step4_CreateWorkOrder(incidentId);
+                    pendingCreateWorkOrder = false;
+                }
 
-                MessageBox.Show("Work order created successfully!",
+                // Process all pending removals
+                foreach (var op in pendingRemovals)
+                {
+                    service.AssignWorkOrder_Step5_RemoveOperator(incidentId, op.Id);
+                }
+
+                // Process all pending additions
+                foreach (var op in pendingAdditions)
+                {
+                    service.AssignWorkOrder_Step6_AssignOperator(incidentId, op.Id);
+                }
+
+                // Clear pending lists
+                pendingAdditions.Clear();
+                pendingRemovals.Clear();
+
+                MessageBox.Show("Changes saved successfully!",
                     "Success",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
 
-                // Refresh the form to show the newly created work order
-                LoadIncidentInfo();
+                // Close the form after saving
+                this.Close();
             }
             catch (ServiceException ex)
             {
@@ -143,51 +176,55 @@ namespace ManteHosApp
             {
                 MessageBox.Show("Unexpected Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void CreateWorkOrderButton_Click(object sender, EventArgs e)
+        {
+            // Mark work order creation as pending (will be saved when Save is clicked)
+            pendingCreateWorkOrder = true;
+
+            // Update UI to show work order section (with placeholder info)
+            workOrderIdLabel.Text = "Work Order ID: (Pending save)";
+            startDateLabel.Text = $"Start Date: {DateTime.Now:yyyy-MM-dd HH:mm}";
+            endDateLabel.Text = "End Date: Not completed";
+            repairReportTextBox.Text = "";
+            workOrderGroupBox.Visible = true;
+            createWorkOrderButton.Visible = false;
         }
 
         private void AssignedOperatorsListBox_DoubleClick(object sender, EventArgs e)
         {
             if (assignedOperatorsListBox.SelectedIndex < 0) return;
 
-            try
+            // Get the selected operator
+            var selectedOperator = assignedOperators[assignedOperatorsListBox.SelectedIndex];
+            string operatorName = selectedOperator.FullName;
+
+            // Show confirmation dialog
+            DialogResult result = MessageBox.Show(
+                $"Do you want to remove operator '{operatorName}' from this work order?",
+                "Remove Operator",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
             {
-                if (service == null)
+                // If this operator was pending addition, just remove from pending additions
+                if (pendingAdditions.Contains(selectedOperator))
                 {
-                    MessageBox.Show("Service is not available.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
+                    pendingAdditions.Remove(selectedOperator);
+                }
+                else
+                {
+                    // Otherwise, add to pending removals
+                    pendingRemovals.Add(selectedOperator);
                 }
 
-                // Get the selected operator
-                var selectedOperator = assignedOperators[assignedOperatorsListBox.SelectedIndex];
-                string operatorName = selectedOperator.FullName;
+                // Update UI: move operator from assigned to available
+                assignedOperators.Remove(selectedOperator);
+                availableOperators.Add(selectedOperator);
 
-                // Show confirmation dialog
-                DialogResult result = MessageBox.Show(
-                    $"Do you want to remove operator '{operatorName}' from this work order?",
-                    "Remove Operator",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
-
-                if (result == DialogResult.Yes)
-                {
-                    service.AssignWorkOrder_Step5_RemoveOperator(incidentId, selectedOperator.Id);
-
-                    MessageBox.Show("Operator removed successfully!",
-                        "Success",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-
-                    // Refresh the form to show updated operator lists
-                    LoadIncidentInfo();
-                }
-            }
-            catch (ServiceException ex)
-            {
-                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Unexpected Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                RefreshOperatorListBoxes();
             }
         }
 
@@ -195,85 +232,66 @@ namespace ManteHosApp
         {
             if (availableOperatorsListBox.SelectedIndex < 0) return;
 
-            try
+            // Get the selected operator
+            var selectedOperator = availableOperators[availableOperatorsListBox.SelectedIndex];
+            string operatorName = selectedOperator.FullName;
+
+            // Check shift compatibility with currently assigned operators
+            if (assignedOperators.Any())
             {
-                if (service == null)
+                var requiredShift = assignedOperators.First().Shift;
+                if (selectedOperator.Shift != requiredShift)
                 {
-                    MessageBox.Show("Service is not available.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show($"Operator must be in the {requiredShift} shift to be assigned to this work order.",
+                        "Shift Mismatch",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
                     return;
                 }
+            }
 
-                // Get the selected operator
-                var selectedOperator = availableOperators[availableOperatorsListBox.SelectedIndex];
-                string operatorName = selectedOperator.FullName;
+            // Show confirmation dialog
+            DialogResult result = MessageBox.Show(
+                $"Do you want to add operator '{operatorName}' to this work order?",
+                "Add Operator",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
 
-                // Show confirmation dialog
-                DialogResult result = MessageBox.Show(
-                    $"Do you want to add operator '{operatorName}' to this work order?",
-                    "Add Operator",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
-
-                if (result == DialogResult.Yes)
+            if (result == DialogResult.Yes)
+            {
+                // If this operator was pending removal, just remove from pending removals
+                if (pendingRemovals.Contains(selectedOperator))
                 {
-                    service.AssignWorkOrder_Step6_AssignOperator(incidentId, selectedOperator.Id);
-
-                    MessageBox.Show("Operator added successfully!",
-                        "Success",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-
-                    // Refresh the form to show updated operator lists
-                    LoadIncidentInfo();
+                    pendingRemovals.Remove(selectedOperator);
                 }
-            }
-            catch (ServiceException ex)
-            {
-                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Unexpected Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                else
+                {
+                    // Otherwise, add to pending additions
+                    pendingAdditions.Add(selectedOperator);
+                }
+
+                // Update UI: move operator from available to assigned
+                availableOperators.Remove(selectedOperator);
+                assignedOperators.Add(selectedOperator);
+
+                RefreshOperatorListBoxes();
             }
         }
 
-        private void CompleteWorkOrderButton_Click(object sender, EventArgs e)
+        private void RefreshOperatorListBoxes()
         {
-            try
+            // Refresh assigned operators list
+            assignedOperatorsListBox.Items.Clear();
+            foreach (var op in assignedOperators)
             {
-                if (service == null)
-                {
-                    MessageBox.Show("Service is not available.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                // Show confirmation dialog
-                DialogResult result = MessageBox.Show(
-                    "Do you want to complete this work order?",
-                    "Complete Work Order",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
-
-                if (result == DialogResult.Yes)
-                {
-                    service.AssignWorkOrder_Step7_CompleteWorkOrder(incidentId);
-
-                    MessageBox.Show("Work order completed successfully!",
-                        "Success",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-
-                    // Refresh the form to show updated information
-                    LoadIncidentInfo();
-                }
+                assignedOperatorsListBox.Items.Add($"{op.FullName} (ID: {op.Id}) - Shift: {op.Shift}");
             }
-            catch (ServiceException ex)
+
+            // Refresh available operators list (show all operators regardless of shift)
+            availableOperatorsListBox.Items.Clear();
+            foreach (var op in availableOperators)
             {
-                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Unexpected Error: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                availableOperatorsListBox.Items.Add($"{op.FullName} (ID: {op.Id}) - Shift: {op.Shift}");
             }
         }
     }
