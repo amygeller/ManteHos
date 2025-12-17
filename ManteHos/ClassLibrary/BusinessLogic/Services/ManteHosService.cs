@@ -168,13 +168,13 @@ namespace ManteHos.Services
             if (string.IsNullOrWhiteSpace(userID)) throw new ServiceException("Username cannot be empty.");
             if (string.IsNullOrWhiteSpace(password)) throw new ServiceException("Password cannot be empty.");
 
-            Employee employee = dal.GetById<Employee>(userID); 
+            Employee employee = dal.GetById<Employee>(userID);
             //Get Employee with the entered userName (ID) from DB. If userName does not exist, GetById will return null
 
-            if (employee == null) throw new ServiceException("User name does not exist!"); 
+            if (employee == null) throw new ServiceException("User name does not exist!");
             //Check if the userName exists
 
-            if(!VerifyPassword(password, employee.Password)) throw new ServiceException("Password invalid");
+            if (!VerifyPassword(password, employee.Password)) throw new ServiceException("Password invalid");
             //Compares the entered password with employee.Password from DB (hashed)
 
             //If all of this ^^ succeed/ is not true:
@@ -185,7 +185,7 @@ namespace ManteHos.Services
 
         }
 
-        private bool VerifyPassword (string enteredPassword, string storedHash_password)
+        private bool VerifyPassword(string enteredPassword, string storedHash_password)
         {
             var enteredHash = PasswordHelper.Hash(enteredPassword);
             //Compare the hash values and return a boolean
@@ -226,7 +226,7 @@ namespace ManteHos.Services
 
             return head;
         }
-        
+
         //method to access logged employee because logged is private in service
         public Employee GetLoggedEmployee()
         {
@@ -234,7 +234,7 @@ namespace ManteHos.Services
                 throw new ServiceException("No employee is currently logged in");
 
             return Logged;
-            
+
         }
 
         public void ReportIncident(string department, string description, Employee reporter)
@@ -304,20 +304,20 @@ namespace ManteHos.Services
         public WorkOrder GetWorkOrder(int woID)
         {
             WorkOrder wo = dal.GetById<WorkOrder>(woID);
-            if(wo == null)
+            if (wo == null)
             {
                 throw new ServiceException("Work order not found");
             }
-            if(wo.EndDate != null)
+            if (wo.EndDate != null)
             {
                 throw new ServiceException("Work order is already closed");
             }
-            if(!wo.Operators.Any<Operator>(operato => operato.Id == Logged.Id))
+            if (!wo.Operators.Any<Operator>(operato => operato.Id == Logged.Id))
             {
                 throw new ServiceException("You are not an operator on this work oder");
             }
             return wo;
-             
+
         }
 
         public IEnumerable<Incident> GetIncidentsPendingReview()
@@ -529,34 +529,16 @@ namespace ManteHos.Services
             // Check if operator is already assigned, if so: "Step 6: system displays an error message"
             if (workOrder.Operators.Contains(operatorToAssign)) throw new ServiceException("Operator is already assigned to this work order");
 
+            // Check if operator is in the same shift as already assigned operators
+            if (workOrder.Operators.Any())
+            {
+                var requiredShift = workOrder.Operators.First().Shift;
+                if (operatorToAssign.Shift != requiredShift)
+                    throw new ServiceException($"Operator must be in the {requiredShift} shift to be assigned to this work order");
+            }
+
             // Add operator to work order
             workOrder.AddOperator(operatorToAssign);
-
-            dal.Commit();
-        }
-
-        /// <summary>
-        /// Use Case: Assign Work Order
-        /// Step 7: Completes a work order for an incident
-        /// </summary>
-        public void AssignWorkOrder_Step7_CompleteWorkOrder(int incidentId)
-        {
-            if (Logged == null) throw new ServiceException("No employee is currently logged in");
-            if (!(Logged is Master)) throw new ServiceException("Only masters can complete work orders");
-
-            Master master = (Master)Logged;
-            Incident incident = dal.GetById<Incident>(incidentId);
-
-            if (incident == null) throw new ServiceException("Incident not found");
-            if (incident.Area == null || incident.Area.Id != master.Area.Id)
-                throw new ServiceException("Incident does not belong to master's area");
-
-            WorkOrder workOrder = incident.WorkOrder;
-            if (workOrder == null) throw new ServiceException("Work order does not exist for this incident");
-
-            // Mark work order as completed
-            workOrder.EndDate = DateTime.Now;
-            incident.Status = Status.Completed;
 
             dal.Commit();
         }

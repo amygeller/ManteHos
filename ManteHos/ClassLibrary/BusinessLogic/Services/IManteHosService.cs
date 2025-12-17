@@ -82,12 +82,5 @@ namespace ManteHos.Services
         /// <param name="operatorId">The operator ID to add</param>
         void AssignWorkOrder_Step6_AssignOperator(int incidentId, string operatorId);
 
-        /// <summary>
-        /// Use Case: Assign Work Order
-        /// Step 7: Completes a work order for an incident
-        /// </summary>
-        /// <param name="incidentId">The incident ID</param>
-        void AssignWorkOrder_Step7_CompleteWorkOrder(int incidentId);
-
     }
 }
