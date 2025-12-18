@@ -109,13 +109,6 @@ namespace ManteHos.Services
             dal.Insert<UsedPart>(up1);
             dal.Commit();
 
-            //need to make this populated
-
-            //WorkOrder w1 = new WorkOrder(new DateTime(2025, 11, 5), new Incident());
-            //w1.AddOperator(op1);
-            //dal.Insert<WorkOrder>(w1);
-
-
             Commit();
 
         }
