@@ -52,7 +52,7 @@
             // btnReportIncident
             // 
             this.btnReportIncident.Location = new System.Drawing.Point(144, 98);
-            this.btnReportIncident.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnReportIncident.Margin = new System.Windows.Forms.Padding(2);
             this.btnReportIncident.Name = "btnReportIncident";
             this.btnReportIncident.Size = new System.Drawing.Size(117, 65);
             this.btnReportIncident.TabIndex = 1;
@@ -63,7 +63,7 @@
             // btnReviewIncident
             // 
             this.btnReviewIncident.Location = new System.Drawing.Point(144, 206);
-            this.btnReviewIncident.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnReviewIncident.Margin = new System.Windows.Forms.Padding(2);
             this.btnReviewIncident.Name = "btnReviewIncident";
             this.btnReviewIncident.Size = new System.Drawing.Size(117, 66);
             this.btnReviewIncident.TabIndex = 3;
@@ -74,7 +74,7 @@
             // btnCloseWorkOrder
             // 
             this.btnCloseWorkOrder.Location = new System.Drawing.Point(336, 206);
-            this.btnCloseWorkOrder.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnCloseWorkOrder.Margin = new System.Windows.Forms.Padding(2);
             this.btnCloseWorkOrder.Name = "btnCloseWorkOrder";
             this.btnCloseWorkOrder.Size = new System.Drawing.Size(120, 66);
             this.btnCloseWorkOrder.TabIndex = 4;
@@ -85,7 +85,7 @@
             // btnAssignWorkOrder
             // 
             this.btnAssignWorkOrder.Location = new System.Drawing.Point(336, 98);
-            this.btnAssignWorkOrder.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnAssignWorkOrder.Margin = new System.Windows.Forms.Padding(2);
             this.btnAssignWorkOrder.Name = "btnAssignWorkOrder";
             this.btnAssignWorkOrder.Size = new System.Drawing.Size(120, 65);
             this.btnAssignWorkOrder.TabIndex = 5;
@@ -97,7 +97,7 @@
             // 
             this.btnLogout.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnLogout.Location = new System.Drawing.Point(466, 304);
-            this.btnLogout.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnLogout.Margin = new System.Windows.Forms.Padding(2);
             this.btnLogout.Name = "btnLogout";
             this.btnLogout.Size = new System.Drawing.Size(92, 50);
             this.btnLogout.TabIndex = 6;
@@ -109,6 +109,8 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.SystemColors.ControlLightLight;
+            this.BackgroundImage = global::ManteHosApp.Properties.Resources.eea7d9bebe243e1ef116d2bc9ed51336;
             this.ClientSize = new System.Drawing.Size(620, 399);
             this.Controls.Add(this.btnLogout);
             this.Controls.Add(this.btnAssignWorkOrder);
@@ -116,7 +118,7 @@
             this.Controls.Add(this.btnReviewIncident);
             this.Controls.Add(this.btnReportIncident);
             this.Controls.Add(this.welcomeLabel);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "HomeForm";
             this.Text = "HomeForm";
             this.Load += new System.EventHandler(this.HomeForm_Load);

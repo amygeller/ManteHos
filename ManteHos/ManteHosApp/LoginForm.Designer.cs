@@ -44,13 +44,6 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Username:";
             // 
-            // username_input
-            // 
-            this.username_input.Location = new System.Drawing.Point(150, 77);
-            this.username_input.Name = "username_input";
-            this.username_input.Size = new System.Drawing.Size(180, 20);
-            this.username_input.TabIndex = 1;
-            // 
             // label2
             // 
             this.label2.AutoSize = true;
@@ -59,6 +52,13 @@
             this.label2.Size = new System.Drawing.Size(56, 13);
             this.label2.TabIndex = 2;
             this.label2.Text = "Password:";
+            // 
+            // username_input
+            // 
+            this.username_input.Location = new System.Drawing.Point(150, 77);
+            this.username_input.Name = "username_input";
+            this.username_input.Size = new System.Drawing.Size(180, 20);
+            this.username_input.TabIndex = 1;
             // 
             // password_input
             // 
@@ -83,6 +83,7 @@
             this.AcceptButton = this.login_button;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.ClientSize = new System.Drawing.Size(400, 250);
             this.Controls.Add(this.login_button);
             this.Controls.Add(this.password_input);

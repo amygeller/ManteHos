@@ -52,9 +52,9 @@
             // incidentsListBox
             // 
             this.incidentsListBox.FormattingEnabled = true;
-            this.incidentsListBox.Location = new System.Drawing.Point(496, 141);
+            this.incidentsListBox.Location = new System.Drawing.Point(235, 80);
             this.incidentsListBox.Name = "incidentsListBox";
-            this.incidentsListBox.Size = new System.Drawing.Size(120, 95);
+            this.incidentsListBox.Size = new System.Drawing.Size(107, 95);
             this.incidentsListBox.TabIndex = 0;
             this.incidentsListBox.SelectedIndexChanged += new System.EventHandler(this.incidentsListBox_SelectedIndexChanged);
             // 
@@ -63,7 +63,7 @@
             this.descriptionLabel.AccessibleRole = System.Windows.Forms.AccessibleRole.None;
             this.descriptionLabel.AutoSize = true;
             this.descriptionLabel.BackColor = System.Drawing.Color.Transparent;
-            this.descriptionLabel.Location = new System.Drawing.Point(164, 132);
+            this.descriptionLabel.Location = new System.Drawing.Point(413, 80);
             this.descriptionLabel.Name = "descriptionLabel";
             this.descriptionLabel.Size = new System.Drawing.Size(60, 13);
             this.descriptionLabel.TabIndex = 1;
@@ -73,7 +73,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.Transparent;
-            this.label1.Location = new System.Drawing.Point(194, 162);
+            this.label1.Location = new System.Drawing.Point(443, 120);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(30, 13);
             this.label1.TabIndex = 2;
@@ -83,7 +83,7 @@
             // 
             this.Department.AutoSize = true;
             this.Department.BackColor = System.Drawing.Color.Transparent;
-            this.Department.Location = new System.Drawing.Point(162, 193);
+            this.Department.Location = new System.Drawing.Point(411, 158);
             this.Department.Name = "Department";
             this.Department.Size = new System.Drawing.Size(62, 13);
             this.Department.TabIndex = 3;
@@ -92,7 +92,7 @@
             // acceptButton
             // 
             this.acceptButton.AutoSize = true;
-            this.acceptButton.BackColor = System.Drawing.Color.LightGray;
+            this.acceptButton.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.acceptButton.Location = new System.Drawing.Point(292, 285);
             this.acceptButton.Name = "acceptButton";
             this.acceptButton.Size = new System.Drawing.Size(59, 17);
@@ -105,7 +105,7 @@
             // rejectButton
             // 
             this.rejectButton.AutoSize = true;
-            this.rejectButton.BackColor = System.Drawing.Color.LightGray;
+            this.rejectButton.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.rejectButton.Location = new System.Drawing.Point(442, 285);
             this.rejectButton.Name = "rejectButton";
             this.rejectButton.Size = new System.Drawing.Size(56, 17);
@@ -118,7 +118,7 @@
             // priorityComboBox
             // 
             this.priorityComboBox.FormattingEnabled = true;
-            this.priorityComboBox.Location = new System.Drawing.Point(495, 84);
+            this.priorityComboBox.Location = new System.Drawing.Point(479, 226);
             this.priorityComboBox.Name = "priorityComboBox";
             this.priorityComboBox.Size = new System.Drawing.Size(121, 21);
             this.priorityComboBox.TabIndex = 7;
@@ -127,7 +127,7 @@
             // areaComboBox
             // 
             this.areaComboBox.FormattingEnabled = true;
-            this.areaComboBox.Location = new System.Drawing.Point(230, 81);
+            this.areaComboBox.Location = new System.Drawing.Point(221, 226);
             this.areaComboBox.Name = "areaComboBox";
             this.areaComboBox.Size = new System.Drawing.Size(121, 21);
             this.areaComboBox.TabIndex = 8;
@@ -135,21 +135,21 @@
             // 
             // descriptionTextBox
             // 
-            this.descriptionTextBox.Location = new System.Drawing.Point(230, 129);
+            this.descriptionTextBox.Location = new System.Drawing.Point(479, 80);
             this.descriptionTextBox.Name = "descriptionTextBox";
             this.descriptionTextBox.Size = new System.Drawing.Size(100, 20);
             this.descriptionTextBox.TabIndex = 9;
             // 
             // departmentTextBox
             // 
-            this.departmentTextBox.Location = new System.Drawing.Point(230, 190);
+            this.departmentTextBox.Location = new System.Drawing.Point(479, 155);
             this.departmentTextBox.Name = "departmentTextBox";
             this.departmentTextBox.Size = new System.Drawing.Size(100, 20);
             this.departmentTextBox.TabIndex = 10;
             // 
             // dateTextBox
             // 
-            this.dateTextBox.Location = new System.Drawing.Point(230, 162);
+            this.dateTextBox.Location = new System.Drawing.Point(479, 117);
             this.dateTextBox.Name = "dateTextBox";
             this.dateTextBox.Size = new System.Drawing.Size(100, 20);
             this.dateTextBox.TabIndex = 11;
@@ -178,9 +178,10 @@
             // 
             this.reviewIncidentLabel.AutoSize = true;
             this.reviewIncidentLabel.BackColor = System.Drawing.Color.LightGray;
+            this.reviewIncidentLabel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.reviewIncidentLabel.Location = new System.Drawing.Point(353, 26);
             this.reviewIncidentLabel.Name = "reviewIncidentLabel";
-            this.reviewIncidentLabel.Size = new System.Drawing.Size(99, 13);
+            this.reviewIncidentLabel.Size = new System.Drawing.Size(101, 15);
             this.reviewIncidentLabel.TabIndex = 14;
             this.reviewIncidentLabel.Text = "Review an Incident";
             // 
@@ -188,7 +189,7 @@
             // 
             this.areaLabel.AutoSize = true;
             this.areaLabel.BackColor = System.Drawing.Color.Transparent;
-            this.areaLabel.Location = new System.Drawing.Point(144, 84);
+            this.areaLabel.Location = new System.Drawing.Point(135, 229);
             this.areaLabel.Name = "areaLabel";
             this.areaLabel.Size = new System.Drawing.Size(80, 13);
             this.areaLabel.TabIndex = 15;
@@ -198,7 +199,7 @@
             // 
             this.priorityLevelLabel.AutoSize = true;
             this.priorityLevelLabel.BackColor = System.Drawing.Color.Transparent;
-            this.priorityLevelLabel.Location = new System.Drawing.Point(377, 84);
+            this.priorityLevelLabel.Location = new System.Drawing.Point(361, 229);
             this.priorityLevelLabel.Name = "priorityLevelLabel";
             this.priorityLevelLabel.Size = new System.Drawing.Size(112, 13);
             this.priorityLevelLabel.TabIndex = 16;
@@ -217,7 +218,7 @@
             // rejectionReasonLabel
             // 
             this.rejectionReasonLabel.AutoSize = true;
-            this.rejectionReasonLabel.BackColor = System.Drawing.Color.LightGray;
+            this.rejectionReasonLabel.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.rejectionReasonLabel.Location = new System.Drawing.Point(451, 307);
             this.rejectionReasonLabel.Name = "rejectionReasonLabel";
             this.rejectionReasonLabel.Size = new System.Drawing.Size(47, 13);
@@ -228,7 +229,7 @@
             // 
             this.incidentIdLabel.AutoSize = true;
             this.incidentIdLabel.BackColor = System.Drawing.Color.Transparent;
-            this.incidentIdLabel.Location = new System.Drawing.Point(495, 122);
+            this.incidentIdLabel.Location = new System.Drawing.Point(232, 64);
             this.incidentIdLabel.Name = "incidentIdLabel";
             this.incidentIdLabel.Size = new System.Drawing.Size(110, 13);
             this.incidentIdLabel.TabIndex = 19;
