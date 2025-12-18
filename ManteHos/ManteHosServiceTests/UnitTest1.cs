@@ -2,6 +2,7 @@
 using ManteHos.Persistence;
 using ManteHos.Services;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Microsoft.VisualStudio.TestTools.UnitTesting.Logging;
 using System;
 
 namespace ManteHosServiceTests
@@ -51,5 +52,13 @@ namespace ManteHosServiceTests
             service.Login("e1", "e1");
             service.GetOperatorOpenWorkOrders();
         }
+
+        [TestMethod]
+        [ExpectedException (typeof(ServiceException))]
+        public void TestGetEmployeeNoOneLoggedIn()
+        {
+            service.GetLoggedEmployee();
+        }
+
     }
 }
