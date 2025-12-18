@@ -48,6 +48,7 @@ namespace ManteHosApp
             {
                 case "Master":
                     btnCloseWorkOrder.Enabled = false;
+                    btnReviewIncident.Enabled = false;
                     break;
 
                 case "Employee":
