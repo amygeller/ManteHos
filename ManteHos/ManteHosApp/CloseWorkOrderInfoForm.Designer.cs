@@ -70,7 +70,7 @@
             this.UsedPartsDataGrid.DataSource = this.UsedPartsBindingSource;
             this.UsedPartsDataGrid.Location = new System.Drawing.Point(27, 19);
             this.UsedPartsDataGrid.Name = "UsedPartsDataGrid";
-            this.UsedPartsDataGrid.Size = new System.Drawing.Size(566, 150);
+            this.UsedPartsDataGrid.Size = new System.Drawing.Size(637, 150);
             this.UsedPartsDataGrid.TabIndex = 0;
             this.UsedPartsDataGrid.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             // 
@@ -158,6 +158,7 @@
             // 
             // txtIncidentDescription
             // 
+            this.txtIncidentDescription.Enabled = false;
             this.txtIncidentDescription.Location = new System.Drawing.Point(627, 79);
             this.txtIncidentDescription.Multiline = true;
             this.txtIncidentDescription.Name = "txtIncidentDescription";

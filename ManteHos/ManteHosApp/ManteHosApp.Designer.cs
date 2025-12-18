@@ -62,7 +62,7 @@
             this.btnExitApp.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnExitApp.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnExitApp.Location = new System.Drawing.Point(488, 306);
-            this.btnExitApp.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnExitApp.Margin = new System.Windows.Forms.Padding(2);
             this.btnExitApp.Name = "btnExitApp";
             this.btnExitApp.Size = new System.Drawing.Size(84, 37);
             this.btnExitApp.TabIndex = 2;
@@ -94,6 +94,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.SystemColors.Control;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.ClientSize = new System.Drawing.Size(600, 366);
             this.Controls.Add(this.pictureBox1);
@@ -101,7 +102,7 @@
             this.Controls.Add(this.btnExitApp);
             this.Controls.Add(this.loginButton);
             this.Controls.Add(this.initializeDbButton);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "ManteHosApp";
             this.Text = "ManteHosApp";
             this.Load += new System.EventHandler(this.ManteHosApp_Load);

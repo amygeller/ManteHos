@@ -260,7 +260,6 @@ namespace ManteHos.Services
             {
                 return ((Operator)Logged).GetOpenWorkOrders();
                 //Can't use return below because does not delegate
-                //return dal.GetWhere<WorkOrder>(w => w.EndDate == null && w.Operators.Any(operato => operato.Id == Logged.Id)).ToList();
             }
             throw new ServiceException("Only Operators can open work orders");
             //need to add an exception if no work orders
@@ -269,7 +268,7 @@ namespace ManteHos.Services
         public WorkOrder GetWorkOrder(int woID)
         {
             WorkOrder wo = dal.GetById<WorkOrder>(woID);
-            if(wo == null)
+            if (wo == null)
             {
                 throw new ServiceException("Work order not found");
             }
@@ -281,8 +280,7 @@ namespace ManteHos.Services
             {
                 throw new ServiceException("You are not an operator on this work oder");
             }
-            return wo;
-             
+            return wo;             
         }
 
         public IEnumerable<Incident> GetIncidentsPendingReview()
