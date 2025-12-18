@@ -49,14 +49,14 @@ namespace ManteHos.Entities
             if (string.IsNullOrWhiteSpace(RepairReport)){  throw new ServiceException("Please enter a repair report"); }
 
             //loop through used parts to see if any needed
-            if (UsedParts.Any(upart => upart.Needed)) //Any returns true if at least one element matches
+            if (this.UsedParts.Any(upart => upart.Needed)) //Any returns true if at least one element matches
             {
                 throw new ServiceException("Used Parts still needed");
             }
             //All validations passed - Update state
             this.RepairReport = RepairReport;
             this.EndDate = endDate;
-            Incident.Status = Status.Completed;
+            this.Incident.Status = Status.Completed;
 
         }
     }

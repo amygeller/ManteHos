@@ -26,15 +26,6 @@ namespace ManteHosApp
             InitializeComponent();
             this.workOrder = workOrder;
 
-            //loading all of the workOrder attributes
-
-            //if (workOrder.UsedParts != null)
-            //{
-               // grpUsedParts.Visible = true;
-               // float totalCost = workOrder.UsedParts.Sum(up => up.Part.UnitPrice * up.Quantity);
-                //lblTotalCost.Text = $"Total Cost: {totalCost}";
-           // }
-
         }
 
         private void CloseWorkOrderInfoForm_Load(object sender, EventArgs e)
