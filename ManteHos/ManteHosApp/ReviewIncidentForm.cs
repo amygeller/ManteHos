@@ -14,14 +14,12 @@ namespace ManteHosApp
 {
     public partial class ReviewIncidentForm : ManteHosFormBase
     {
-        //private Form previousForm; //dont forget to implement previousForm when connecting all forms together
         private Incident selectedIncident;
         
-        public ReviewIncidentForm(IManteHosService service) : base (service) //previous form
+        public ReviewIncidentForm(IManteHosService service) : base (service)
         {
             InitializeComponent();
             this.service = service;
-            //this.previousForm = previousForm;
         }
         public ReviewIncidentForm() : base()
         {
@@ -53,15 +51,6 @@ namespace ManteHosApp
 
         private void LoadAreas()
         {
-            /*areaComboBox.Items.Clear();
-            IEnumerable<Incident> incidents = service.GetIncidentsPendingReview();
-
-            IEnumerable<string> areaNames = incidents.Where(i => i.Area != null).Select(i => i.Area.Name).Distinct();
-            foreach(string name in areaNames)
-            {
-                areaComboBox.Items.Add(name);
-            }
-            */
             areaComboBox.Items.Clear();
 
             var areas = service.GetAllAreas();
@@ -71,7 +60,6 @@ namespace ManteHosApp
 
         private void LoadPriorities()
         {
-            //priorityComboBox.Items.Clear();
 
             string[] priorities = Enum.GetNames(typeof(Priority));
             priorityComboBox.Items.AddRange(priorities);
@@ -97,9 +85,6 @@ namespace ManteHosApp
         {
             if(acceptButton.Checked)
             {
-               // areaComboBox.Enabled = true;
-               // priorityComboBox.Enabled = true;
-               // rejectionReasonTextBox.Enabled = false;
 
                 rejectionReasonTextBox.Visible = false;
                 rejectionReasonLabel.Visible = false;
@@ -112,10 +97,6 @@ namespace ManteHosApp
             {
                 rejectionReasonLabel.Visible = true;
                 rejectionReasonTextBox.Visible = true;
-
-               // areaComboBox.Enabled = false;
-               // priorityComboBox.Enabled = false;
-               // rejectionReasonTextBox.Enabled = true;
             }
         }
 
@@ -168,10 +149,6 @@ namespace ManteHosApp
                 ClearUI();
                 incidentsListBox.Visible = false;
                 this.Close();
-              
-
-   
-
             }
             catch(ServiceException ex)
             {
